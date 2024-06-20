@@ -1,0 +1,410 @@
+import java.util.*;
+class chess{
+	void display(Pieces arr[][]){
+		System.out.println();	
+		for(Pieces[] row : arr){
+			for(Pieces element : row){
+				System.out.print(element.name+" ");
+			}
+			System.out.println();
+			System.out.println();
+		}
+	}
+	
+	void assemble(Pieces[][] board){
+		int count;
+		for(int i=0; i<8; i++){
+			for(int j=0; j<8; j++){
+				if(j<4){
+					count = 0;
+				}
+				else{
+					count = 1;
+				}
+				//Inserting Pawns
+				if(i==1 ||i==6){
+					board[i][j] = new Pawn();
+					if(i==1){
+						//board[i][j] = new Pawn();
+						board[i][j].name = "[  0P"+(j+1)+"  ]";
+						board[i][j].color = "black";
+					}
+					if(i==6){
+						//board[i][j] = new Pawn();
+						board[i][j].name = "[  1P"+(j+1)+"  ]";
+						board[i][j].color = "white";
+					}
+				}
+
+				//Inserting Rooks
+				else if((i==0&&(j==0||j==7))||(i==7&&(j==0||j==7))){
+					board[i][j] = new Rook();
+					if(i==0){
+						board[i][j].name ="[  0R"+ ++count +"  ]"; 
+						board[i][j].color = "black";
+					}
+					else if(i==7){
+						board[i][j].name ="[  1R"+ ++count +"  ]";
+						board[i][j].color = "white";
+					}
+					
+				}
+				
+				//Inserting Bishops
+				else if((i==0&&(j==2||j==5))||(i==7&&(j==2||j==5))){
+					board[i][j] = new Bishop();
+                                        if(i==0){
+												
+                                                board[i][j].name ="[  0B"+ ++count +"  ]";
+												board[i][j].color = "black";
+                                        }
+                                        else if(i==7){
+                                                board[i][j].name ="[  1B"+ ++count +"  ]";
+												board[i][j].color = "white";
+                                        }
+				}
+				//Inserting Knight
+                                else if((i==0&&(j==1||j==6))||(i==7&&(j==1||j==6))){
+                                        board[i][j] = new Knight();
+                                        if(i==0){
+                                                board[i][j].name ="[  0N"+ ++count +"  ]";
+												board[i][j].color = "black";
+                                        }
+                                        else if(i==7){
+                                                board[i][j].name ="[  1N"+ ++count +"  ]";
+												board[i][j].color = "white";
+                                        }
+                                }
+				//Inserting King
+                                else if((i==0&&j==4)||(i==7&&j==4)){
+                                        board[i][j] = new King();
+                                        if(i==0){
+                                                board[i][j].name ="[  0K   ]";
+												board[i][j].color = "black";
+                                        }
+                                        else if(i==7){
+                                                board[i][j].name ="[  1K   ]";
+												board[i][j].color = "white";
+                                        }
+                                }
+				//Inserting Queen
+                                else if((i==0&&j==3)||(i==7&&j==3)){
+                                        board[i][j] = new Queen();
+                                        if(i==0){
+                                                board[i][j].name ="[  0Q   ]";
+												board[i][j].color = "black";
+                                        }
+                                        else if(i==7){
+                                                board[i][j].name ="[  1Q   ]";
+												board[i][j].color = "white";
+                                        }
+                                }
+				//Inserting Blank spaces
+				else{
+					board[i][j] = new Blank();
+					board[i][j].name = "[  ---  ]";
+				}
+			}
+
+		}
+
+	}
+	public static void main(String[] args){
+
+		Pieces[][] board = new Pieces[8][8];
+		chess chessObj = new chess();
+		chessObj.assemble(board);
+		Pieces obj = new Pieces();
+		while(true){		//Previously commented while loop
+			String str;
+			chessObj.display(board);
+			System.out.print("Enter a piece : ");
+			Scanner sc = new Scanner(System.in);
+			str = sc.next();
+			obj.fetch(str,board);
+			board[obj.p1][obj.p2].possibleMoves(board,obj.p1,obj.p2);
+			System.out.println(obj.p1+","+obj.p2);				
+			chessObj.display(board);
+			board[obj.p1][obj.p2].move(board,obj.p1,obj.p2);
+			obj.clean(board);
+			chessObj.display(board);
+				
+		}
+	}
+}
+class Pieces{
+	Scanner sc = new Scanner(System.in);
+	int p1,p2;
+	String star = "[   *   ]";
+	String blank = "[  ---  ]";
+	Pieces temp;
+	boolean firstMove = true;
+	String target;
+	String color;	//black=0 & white=1
+	String name;
+	void move(Pieces[][] board,int p1,int p2){
+		System.out.print("Enter your move(Ex: *1*,*2*,*3*,*4*) : ");
+		String unit = sc.next();
+
+		for(int i=0; i<board.length;i++){
+			for(int j=0; j<board[i].length; j++){
+				if(board[i][j].name.contains(unit)){
+					temp = board[i][j];
+					board[i][j] = board[p1][p2];
+					board[p1][p2] = temp;
+				}
+			}
+		}
+	}
+	void clean(Pieces[][] board){
+		for(int i=0; i<board.length; i++){
+			for(int j=0; j<board[i].length; j++){
+				if(board[i][j].name.contains("*")){
+					board[i][j].name = blank;
+				}
+			}
+		}
+	}
+	
+	void possibleMoves(Pieces[][] board,int p1,int p2){
+	
+	}
+	void fetch(String str,Pieces[][] board){
+		String piece;
+		target = str;
+		boolean pfound = false;
+		for(int i=0; i<8; i++){
+			for(int j=0; j<8; j++){
+				piece = board[i][j].name;
+				if(piece.contains(target)){
+					p1 = i;
+					p2 = j;
+					pfound = true;
+					break;
+        	    }
+			}
+			if(pfound){
+				break;
+			}
+		}
+		
+	}
+	void kill(){
+	
+	}
+}
+class Rook extends Pieces{
+	void possibleMoves(Pieces[][] board){
+		
+        }
+
+}
+class Knight extends Pieces{
+	void possibleMoves(Pieces[][] board,int p1,int p2){
+		int a= p1, b = p2;
+		int pnum = 1;
+		if((a-2)>=0){
+			if(b-1>=0 && board[a-2][b-1].name==blank){
+				board[a-2][b-1].name = "[  *"+pnum++ +"*  ]";
+			}
+			if(b+1<8 && board[a-2][b+1].name==blank){
+				board[a-2][b+1].name = "[  *"+pnum++ +"*  ]";
+			}
+			
+		}
+		if((b-2)>=0){
+			if(a-1>=0 && board[a-1][b-2].name==blank){
+				board[a-1][b-2].name = "[  *"+pnum++ +"*  ]";
+			}
+			if(a+1<8 && board[a+1][b-2].name==blank){
+				board[a+1][b-2].name = "[  *"+pnum++ +"*  ]";
+			}
+			
+		}
+		if((b+2)<8){
+			if(a-1>=0 && board[a-1][b+2].name==blank){
+				board[a-1][b+2].name = "[  *"+pnum++ +"*  ]";
+			}
+			if(a+1<8 && board[a+1][b+2].name==blank){
+				board[a+1][b+2].name = "[  *"+pnum++ +"*  ]";
+			}
+			
+		}
+		if((a+2)<8){
+			if(b-1>=0 && board[a+2][b-1].name==blank){
+				board[a+2][b-1].name = "[  *"+pnum++ +"*  ]";
+			}
+			if(b+1<8 && board[a+2][b+1].name==blank){
+				board[a+2][b+1].name = "[  *"+pnum++ +"*  ]";
+			}
+			
+		}	
+    }
+}
+class Bishop extends Pieces{
+	void possibleMoves(Pieces[][] board,int p1,int p2){
+		int pnum = 1;
+
+		boolean northWest = true;
+		boolean northEast = true;
+		boolean southWest = true;
+		boolean southEast = true;
+
+		int nW1 = p1;
+		int nW2 = p2;
+
+		int nE1 = p1;
+		int nE2	= p2;
+
+		int sW1 = p1;
+		int sW2 = p2;
+
+		int sE1 = p1; 
+		int sE2 = p2;
+		
+		//northWest
+		while(northWest){
+			if(nW1-1>=0 && nW2-1>=0){
+				if(board[nW1-1][nW2-1].name == blank){
+					board[nW1-1][nW2-1].name = "[  *"+pnum++ +"*  ]";
+					System.out.println("North-West");
+					nW1--;
+					nW2--;
+				}
+				else{
+					northWest = false;
+				}	
+			}
+			else{
+				northWest = false;
+			}
+		}
+
+		//northEast
+		while(northEast){
+			if(nE1-1>=0 && nE2+1<8){
+				if(board[nE1-1][nE2+1].name == blank){
+					board[nE1-1][nE2+1].name = "[  *"+pnum++ +"*  ]";
+					System.out.println("North-East");
+					nE1--;
+					nE2++;
+				}
+				else{
+					northEast = false;
+				}	
+			}
+			else{
+				northEast = false;
+			}
+		}
+
+		//southWest
+		while(southWest){
+			if(sW1+1<8 && sW2-1>=0){
+				if(board[sW1+1][sW2-1].name == blank){
+					board[sW1+1][sW2-1].name = "[  *"+pnum++ +"*  ]";
+					System.out.println("South-West");
+					sW1++;
+					sW2--;
+				}
+				else{
+					southWest = false;
+				}	
+			}
+			else{
+				southWest = false;
+			}
+		}
+
+		//southEast
+		while(southEast){
+			if(sE1+1<8 && sE2+1<8){
+				if(board[sE1+1][sE2+1].name == blank){
+					board[sE1+1][sE2+1].name = "[  *"+pnum++ +"*  ]";
+					System.out.println("South-East");
+					sE1++;
+					sE2++;
+				}
+				else{
+					southEast = false;
+				}	
+			}
+			else{
+				southEast = false;
+			}
+		}
+
+
+		
+    }
+}
+class Queen extends Pieces{
+	
+	void possibleMoves(Pieces[][] board){
+
+        }
+}
+class King extends Pieces{
+	
+	void possibleMoves(Pieces[][] board){
+
+        }
+}
+class Pawn extends Pieces{
+
+	//Possible Moves
+	void possibleMoves(Pieces[][] board,int p1,int p2){
+		int a=p1,b=p2;
+		if(board[p1][p2].firstMove){
+				
+			for(int i =1; i<=2; i++){
+				if(board[p1][p2].color == "black"){
+						
+					a++;
+					if(a>=0 && a<8){
+						if(board[a][b].name == blank){
+									
+							board[a][b].name = star;
+						} 
+					}
+				}
+				else if(board[p1][p2].color =="white"){
+					a--;
+					if(a>=0 && a<8){
+								
+						if(board[a][b].name == blank){
+								
+							board[a][b].name = star;
+						} 
+					}
+				}
+			}
+				
+		}	
+	}
+
+	//Move
+	void move(Pieces[][] board,int p1,int p2){
+		System.out.print("Enter your move : ");
+		int unit = sc.nextInt();
+
+		if(board[p1][p2].color == "black" && (p1+unit)<8){
+			if(board[p1+unit][p2].name == star){
+				temp = board[p1+unit][p2];
+				board[p1+unit][p2] = board[p1][p2];
+				board[p1][p2] = temp;
+			}
+		}
+		else if(board[p1][p2].color == "white" && (p1-unit)>=0){
+			if(board[p1-unit][p2].name == star){
+				temp = board[p1-unit][p2];
+				board[p1-unit][p2] = board[p1][p2];
+				board[p1][p2] = temp;
+			}
+		}
+	}
+}
+
+class Blank extends Pieces{
+	
+}
