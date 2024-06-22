@@ -1,5 +1,105 @@
 import java.util.*;
 class chess{
+    chess(Pieces[][] board){
+        
+            int count;
+            for(int i=0; i<8; i++){
+                for(int j=0; j<8; j++){
+                    if(j<4){
+                        count = 0;
+                    }
+                    else{
+                        count = 1;
+                    }
+                    //Inserting Pawns
+                    if(i==1 ||i==6){
+                        board[i][j] = new Pawn();
+                        if(i==1){
+                            //board[i][j] = new Pawn();
+                            board[i][j].name = "[  0P"+(j+1)+"  ]";
+                            board[i][j].color = "black";
+                        }
+                        if(i==6){
+                            //board[i][j] = new Pawn();
+                            board[i][j].name = "[  1P"+(j+1)+"  ]";
+                            board[i][j].color = "white";
+                        }
+                    }
+    
+                    //Inserting Rooks
+                    else if((i==0&&(j==0||j==7))||(i==7&&(j==0||j==7))){
+                        board[i][j] = new Rook();
+                        if(i==0){
+                            board[i][j].name ="[  0R"+ ++count +"  ]"; 
+                            board[i][j].color = "black";
+                        }
+                        else if(i==7){
+                            board[i][j].name ="[  1R"+ ++count +"  ]";
+                            board[i][j].color = "white";
+                        }
+                        
+                    }
+                    
+                    //Inserting Bishops
+                    else if((i==0&&(j==2||j==5))||(i==7&&(j==2||j==5))){
+                        board[i][j] = new Bishop();
+                                            if(i==0){
+                                                    
+                                                    board[i][j].name ="[  0B"+ ++count +"  ]";
+                                                    board[i][j].color = "black";
+                                            }
+                                            else if(i==7){
+                                                    board[i][j].name ="[  1B"+ ++count +"  ]";
+                                                    board[i][j].color = "white";
+                                            }
+                    }
+                    //Inserting Knight
+                                    else if((i==0&&(j==1||j==6))||(i==7&&(j==1||j==6))){
+                                            board[i][j] = new Knight();
+                                            if(i==0){
+                                                    board[i][j].name ="[  0N"+ ++count +"  ]";
+                                                    board[i][j].color = "black";
+                                            }
+                                            else if(i==7){
+                                                    board[i][j].name ="[  1N"+ ++count +"  ]";
+                                                    board[i][j].color = "white";
+                                            }
+                                    }
+                    //Inserting King
+                                    else if((i==0&&j==4)||(i==7&&j==4)){
+                                            board[i][j] = new King();
+                                            if(i==0){
+                                                    board[i][j].name ="[  0K   ]";
+                                                    board[i][j].color = "black";
+                                            }
+                                            else if(i==7){
+                                                    board[i][j].name ="[  1K   ]";
+                                                    board[i][j].color = "white";
+                                            }
+                                    }
+                    //Inserting Queen
+                                    else if((i==0&&j==3)||(i==7&&j==3)){
+                                            board[i][j] = new Queen();
+                                            if(i==0){
+                                                    board[i][j].name ="[  0Q   ]";
+                                                    board[i][j].color = "black";
+                                            }
+                                            else if(i==7){
+                                                    board[i][j].name ="[  1Q   ]";
+                                                    board[i][j].color = "white";
+                                            }
+                                    }
+                    //Inserting Blank spaces
+                    else{
+                        board[i][j] = new Blank();
+                        board[i][j].name = "[  ---  ]";
+                    }
+                }
+    
+            }
+    
+        
+    }
 	void display(Pieces arr[][]){
 		System.out.println();	
 		for(Pieces[] row : arr){
@@ -11,109 +111,12 @@ class chess{
 		}
 	}
 	
-	void assemble(Pieces[][] board){
-		int count;
-		for(int i=0; i<8; i++){
-			for(int j=0; j<8; j++){
-				if(j<4){
-					count = 0;
-				}
-				else{
-					count = 1;
-				}
-				//Inserting Pawns
-				if(i==1 ||i==6){
-					board[i][j] = new Pawn();
-					if(i==1){
-						//board[i][j] = new Pawn();
-						board[i][j].name = "[  0P"+(j+1)+"  ]";
-						board[i][j].color = "black";
-					}
-					if(i==6){
-						//board[i][j] = new Pawn();
-						board[i][j].name = "[  1P"+(j+1)+"  ]";
-						board[i][j].color = "white";
-					}
-				}
-
-				//Inserting Rooks
-				else if((i==0&&(j==0||j==7))||(i==7&&(j==0||j==7))){
-					board[i][j] = new Rook();
-					if(i==0){
-						board[i][j].name ="[  0R"+ ++count +"  ]"; 
-						board[i][j].color = "black";
-					}
-					else if(i==7){
-						board[i][j].name ="[  1R"+ ++count +"  ]";
-						board[i][j].color = "white";
-					}
-					
-				}
-				
-				//Inserting Bishops
-				else if((i==0&&(j==2||j==5))||(i==7&&(j==2||j==5))){
-					board[i][j] = new Bishop();
-                                        if(i==0){
-												
-                                                board[i][j].name ="[  0B"+ ++count +"  ]";
-												board[i][j].color = "black";
-                                        }
-                                        else if(i==7){
-                                                board[i][j].name ="[  1B"+ ++count +"  ]";
-												board[i][j].color = "white";
-                                        }
-				}
-				//Inserting Knight
-                                else if((i==0&&(j==1||j==6))||(i==7&&(j==1||j==6))){
-                                        board[i][j] = new Knight();
-                                        if(i==0){
-                                                board[i][j].name ="[  0N"+ ++count +"  ]";
-												board[i][j].color = "black";
-                                        }
-                                        else if(i==7){
-                                                board[i][j].name ="[  1N"+ ++count +"  ]";
-												board[i][j].color = "white";
-                                        }
-                                }
-				//Inserting King
-                                else if((i==0&&j==4)||(i==7&&j==4)){
-                                        board[i][j] = new King();
-                                        if(i==0){
-                                                board[i][j].name ="[  0K   ]";
-												board[i][j].color = "black";
-                                        }
-                                        else if(i==7){
-                                                board[i][j].name ="[  1K   ]";
-												board[i][j].color = "white";
-                                        }
-                                }
-				//Inserting Queen
-                                else if((i==0&&j==3)||(i==7&&j==3)){
-                                        board[i][j] = new Queen();
-                                        if(i==0){
-                                                board[i][j].name ="[  0Q   ]";
-												board[i][j].color = "black";
-                                        }
-                                        else if(i==7){
-                                                board[i][j].name ="[  1Q   ]";
-												board[i][j].color = "white";
-                                        }
-                                }
-				//Inserting Blank spaces
-				else{
-					board[i][j] = new Blank();
-					board[i][j].name = "[  ---  ]";
-				}
-			}
-
-		}
-
-	}
+	
 	public static void main(String[] args){
 
 		Pieces[][] board = new Pieces[8][8];
-		chess chessObj = new chess();
-		chessObj.assemble(board);
+		chess chessObj = new chess(board);
+		//chessObj.assemble(board);
 		Pieces obj = new Pieces();
 		while(true){		//Previously commented while loop
 			String str;
@@ -139,6 +142,7 @@ class Pieces{
 	String blank = "[  ---  ]";
 	Pieces temp;
 	boolean firstMove = true;
+	private int movNum = 0;
 	String target;
 	String color;	//black=0 & white=1
 	String name;
@@ -155,6 +159,9 @@ class Pieces{
 				}
 			}
 		}
+	}
+	void incrementMove(){
+		movNum++;
 	}
 	void clean(Pieces[][] board){
 		for(int i=0; i<board.length; i++){
@@ -194,9 +201,9 @@ class Pieces{
 	}
 }
 class Rook extends Pieces{
-	void possibleMoves(Pieces[][] board){
-		
-        }
+	void possibleMoves(Pieces[][] board,int p1,int p2){
+			
+    }
 
 }
 class Knight extends Pieces{
@@ -335,7 +342,7 @@ class Bishop extends Pieces{
 		}
 
 
-		
+		incrementMove();	
     }
 }
 class Queen extends Pieces{
@@ -351,7 +358,7 @@ class King extends Pieces{
         }
 }
 class Pawn extends Pieces{
-
+	
 	//Possible Moves
 	void possibleMoves(Pieces[][] board,int p1,int p2){
 		int a=p1,b=p2;
@@ -359,8 +366,8 @@ class Pawn extends Pieces{
 				
 			for(int i =1; i<=2; i++){
 				if(board[p1][p2].color == "black"){
-						
-					a++;
+					// next line increases 'a' to select next box in black pawn peices	
+					a++;    
 					if(a>=0 && a<8){
 						if(board[a][b].name == blank){
 									
@@ -369,6 +376,7 @@ class Pawn extends Pieces{
 					}
 				}
 				else if(board[p1][p2].color =="white"){
+                    // next line increases 'a' to select next box in white pawn peices
 					a--;
 					if(a>=0 && a<8){
 								
@@ -380,7 +388,30 @@ class Pawn extends Pieces{
 				}
 			}
 				
-		}	
+		}
+        else{
+            if(board[p1][p2].color == "black"){
+                // next line increases 'a' to select next box in black pawn peices	
+                a++;    
+                if(a>=0 && a<8){
+                    if(board[a][b].name == blank){
+                                
+                        board[a][b].name = star;
+                    } 
+                }
+            }
+            else if(board[p1][p2].color =="white"){
+                    // next line increases 'a' to select next box in white pawn peices
+					a--;
+					if(a>=0 && a<8){
+								
+						if(board[a][b].name == blank){
+								
+							board[a][b].name = star;
+						} 
+					}
+				}
+        }	
 	}
 
 	//Move
@@ -402,6 +433,9 @@ class Pawn extends Pieces{
 				board[p1][p2] = temp;
 			}
 		}
+        //Below line causes for next possible move of this pawn 
+        firstMove = false;
+		incrementMove();
 	}
 }
 
