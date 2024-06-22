@@ -1,15 +1,16 @@
 import java.util.*;
 class chess{
     chess(Pieces[][] board){
-        
+			
+			//Piece count such as R1 
             int count;
             for(int i=0; i<8; i++){
                 for(int j=0; j<8; j++){
                     if(j<4){
-                        count = 0;
+                        count = 1;
                     }
                     else{
-                        count = 1;
+                        count = 2;
                     }
                     //Inserting Pawns
                     if(i==1 ||i==6){
@@ -30,11 +31,11 @@ class chess{
                     else if((i==0&&(j==0||j==7))||(i==7&&(j==0||j==7))){
                         board[i][j] = new Rook();
                         if(i==0){
-                            board[i][j].name ="[  0R"+ ++count +"  ]"; 
+                            board[i][j].name ="[  0R"+ count +"  ]"; 
                             board[i][j].color = "black";
                         }
                         else if(i==7){
-                            board[i][j].name ="[  1R"+ ++count +"  ]";
+                            board[i][j].name ="[  1R"+ count +"  ]";
                             board[i][j].color = "white";
                         }
                         
@@ -45,11 +46,11 @@ class chess{
                         board[i][j] = new Bishop();
                                             if(i==0){
                                                     
-                                                    board[i][j].name ="[  0B"+ ++count +"  ]";
+                                                    board[i][j].name ="[  0B"+ count +"  ]";
                                                     board[i][j].color = "black";
                                             }
                                             else if(i==7){
-                                                    board[i][j].name ="[  1B"+ ++count +"  ]";
+                                                    board[i][j].name ="[  1B"+ count +"  ]";
                                                     board[i][j].color = "white";
                                             }
                     }
@@ -57,11 +58,11 @@ class chess{
                                     else if((i==0&&(j==1||j==6))||(i==7&&(j==1||j==6))){
                                             board[i][j] = new Knight();
                                             if(i==0){
-                                                    board[i][j].name ="[  0N"+ ++count +"  ]";
+                                                    board[i][j].name ="[  0N"+ count +"  ]";
                                                     board[i][j].color = "black";
                                             }
                                             else if(i==7){
-                                                    board[i][j].name ="[  1N"+ ++count +"  ]";
+                                                    board[i][j].name ="[  1N"+ count +"  ]";
                                                     board[i][j].color = "white";
                                             }
                                     }
@@ -186,6 +187,7 @@ class Pieces{
 				if(piece.contains(target)){
 					p1 = i;
 					p2 = j;
+					System.out.println("i="+p1+" && j="+p2);
 					pfound = true;
 					break;
         	    }
@@ -202,7 +204,37 @@ class Pieces{
 }
 class Rook extends Pieces{
 	void possibleMoves(Pieces[][] board,int p1,int p2){
-			
+		int east,west,north,south,i;
+		east = p2+1;
+		west = p2-1;
+		north = p1-1;
+		south = p1+1;
+		i = 1;
+		int pnum = 1;
+		System.out.println("Inside Rook possible moves");
+		while(i<8){
+			//east
+			if(east<8 && board[p1][east].name == blank){
+				board[p1][east].name = "[  *"+pnum++ +"*  ]";
+				east++;
+			}
+			//west
+			if(west>=0 && board[p1][west].name == blank){
+				board[p1][west].name = "[  *"+pnum++ +"*  ]";
+				west--;
+			}
+			//north
+			if(north>=0 && board[north][p2].name == blank){
+				board[north][p2].name = "[  *"+pnum++ +"*  ]";
+				north--;
+			}
+			//south
+			if(south<8 && board[south][p2].name == blank){
+				board[south][p2].name = "[  *"+pnum++ +"*  ]";
+				south++;
+			}
+			i++;
+		}
     }
 
 }
@@ -433,7 +465,7 @@ class Pawn extends Pieces{
 				board[p1][p2] = temp;
 			}
 		}
-        //Below line causes for next possible move of this pawn 
+        //Below line causes for next possible move of this pawn to be 1 
         firstMove = false;
 		incrementMove();
 	}
