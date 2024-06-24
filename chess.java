@@ -116,10 +116,9 @@ class chess{
 	public static void main(String[] args){
 
 		Pieces[][] board = new Pieces[8][8];
-		chess chessObj = new chess(board);
-		//chessObj.assemble(board);
+		chess chessObj = new chess(board);		//Assembles the board
 		Pieces obj = new Pieces();
-		while(true){		//Previously commented while loop
+		while(true){		
 			String str;
 			chessObj.display(board);
 			System.out.print("Enter a piece : ");
@@ -385,9 +384,19 @@ class Queen extends Pieces{
 }
 class King extends Pieces{
 	
-	void possibleMoves(Pieces[][] board){
-
-        }
+	void possibleMoves(Pieces[][] board,int p1,int p2){
+		int pnum = 1;
+		for(int i=p1-1;i<=p1+1;i++){
+			if(i<8 && i>=0 )
+			for(int j=p2-1;j<=p2+1;j++){
+				if(j<8 && j>=0){
+					if(board[i][j].name == blank){
+						board[i][j].name = "[  *"+pnum++ +"*  ]";
+					}
+				}
+			}
+		}
+    }
 }
 class Pawn extends Pieces{
 	
