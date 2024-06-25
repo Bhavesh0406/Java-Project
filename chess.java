@@ -2,7 +2,7 @@ import java.util.*;
 class chess{
     chess(Pieces[][] board){
 			
-			//Piece count such as R1 
+			//Piece count such as R1,R2,B1,B2
             int count;
             for(int i=0; i<8; i++){
                 for(int j=0; j<8; j++){
