@@ -39,8 +39,7 @@ public class Play extends Application{
                             piece.color = "white";
                         }
                         board[i][j] = piece;
-                        //GridPane.add(Node child, int columnIndex, int rowIndex)
-                        gridPane.add(piece, j, i); // Add the piece to the GridPane
+                        
                     }
     
                     //Inserting Rooks
@@ -48,6 +47,8 @@ public class Play extends Application{
                         Pieces piece = new Rook();
                         if(i==0){
                             piece.color = "black";
+                            piece.name = "Rook";
+
                         }
                         else if(i==7){
                             piece.color = "white";
@@ -55,8 +56,7 @@ public class Play extends Application{
                         
                         board[i][j] = piece;
 
-                        //GridPane.add(Node child, int columnIndex, int rowIndex)
-                        gridPane.add(piece, j, i); // Add the piece to the GridPane
+                        
                     }
                     
                     //Inserting Bishops
@@ -70,30 +70,27 @@ public class Play extends Application{
                         }
                                             
                         board[i][j] = piece;
-                        gridPane.add(piece, j, i); // Add the piece to the GridPane
+                        
                     }
                     //Inserting Knight
                     else if((i==0&&(j==1||j==6))||(i==7&&(j==1||j==6))){
                         Pieces piece = new Knight();
                         if(i==0){
                             piece.color = "black";
+                            piece.name = "Knight";
+                           
                         }
                         else if(i==7){
                             piece.color = "white";
                         }
                         board[i][j] = piece;
-                        gridPane.add(piece, j, i);
+                        
                         
                     }
                     //Inserting King
                     else if((i==0&&j==4)||(i==7&&j==4)){
                         Pieces piece = new King();
-                      /*   StackPane stackPane = new StackPane();
-                        Image image = new Image("main/assets/images/b_king_png_128px.png");
-                        ImageView iv = new ImageView();
-                        iv.setImage(image);
-                        stackPane.getChildren().addAll(piece,iv);
-                        */
+                      
                         if(i==0){
                             piece.color = "black";
                         }
@@ -101,7 +98,7 @@ public class Play extends Application{
                             piece.color = "white";
                         }
                         board[i][j] = piece;
-                        gridPane.add(piece, j, i);
+                        
                     }
                     //Inserting Queen
                     else if((i==0&&j==3)||(i==7&&j==3)){
@@ -113,28 +110,27 @@ public class Play extends Application{
                             piece.color = "white";
                         }
                         board[i][j] = piece;
-                        gridPane.add(piece, j, i);
+                        
                     }
                     //Inserting Blank spaces
                     else{
                        Pieces piece = new Blank();
                        board[i][j] = piece;
-                        gridPane.add(piece, j, i);
+                       
                     }
-                
+                    
                     board[i][j].setWidth(95);
                     board[i][j].setHeight(95);
-                    board[i][j].setFill(((i+j)%2==0)?(Color.CORAL):(Color.WHEAT)); // Example of setting fill color
+                    board[i][j].setFill(((i+j)%2==0)?(Color.CORAL):(Color.WHEAT));
+                    gridPane.add(board[i][j],i,j);
+                     
                     
                 //end
             
             }
         }
-      /*  StackPane stackPane = new StackPane();
-        Image image = new Image("assets/images/b_king_png_128px.png");
-        ImageView iv = new ImageView();
-        iv.setImage(image);
-        stackPane.getChildren().addAll(iv);*/
+        
+       
 
         Group group = new Group(gridPane);
         group.setLayoutX(100);
