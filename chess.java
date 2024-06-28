@@ -379,8 +379,8 @@ class Bishop extends Pieces{
 class Queen extends Pieces{
 	
 	void possibleMoves(Pieces[][] board){
-
-        }
+		
+    }
 }
 class King extends Pieces{
 	

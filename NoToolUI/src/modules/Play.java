@@ -3,10 +3,7 @@ package modules;
 import javafx.application.Application;
 import javafx.scene.Group;
 import javafx.scene.Scene;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -21,16 +18,7 @@ public class Play extends Application{
 
 
         GridPane gridPane = new GridPane();
-       /*  VBox vBox1 = new VBox();
-        VBox vBox2 = new VBox();
-        VBox vBox3 = new VBox();
-        VBox vBox4 = new VBox();
-        VBox vBox5 = new VBox();
-        VBox vBox6 = new VBox();
-        VBox vBox7 = new VBox();
-        VBox vBox8 = new VBox();*/
         // Initialize and add pieces to the board
-        //start
         Board[][] board = new Board[8][8];
       
             for(int i=0; i<8; i++){
@@ -124,7 +112,7 @@ public class Play extends Application{
                     board[i][j].setScaleX(0.1);
                     board[i][j].setScaleY(0.1);
                     board[i][j].setFill(((i+j)%2==1)?(Color.CORAL):(Color.WHEAT));
-                    //end
+                    
             }
         }
     //    Board temp = board[1][2];
