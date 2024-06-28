@@ -6,7 +6,7 @@ import javafx.scene.Scene;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.VBox;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
 import javafx.stage.Stage;
 
@@ -15,20 +15,27 @@ public class Play extends Application{
     @Override
     public void start(Stage stage) {
         stage.setTitle("Chess Board");
-        stage.setHeight(790);
-        stage.setWidth(761);
-        stage.setResizable(false);
+        stage.setHeight(1000);
+        stage.setWidth(1200);
+        stage.setResizable(true);
 
+        Image img1 = new Image("assets/images/b_king.png");
+        ImageView imgV1 = new ImageView(img1);
+        imgV1.setScaleX(0.3);
+        imgV1.setScaleY(0.3);
+
+        Image img2 = new Image("assets/images/b_queen.png");
+        ImageView imgV2 = new ImageView(img2);
+        imgV2.setScaleX(0.27);
+        imgV2.setScaleY(0.27);
+
+        Image img3 = new Image("assets/images/b_bishop.png");
+        ImageView imgV3 = new ImageView(img3);
+        imgV3.setScaleX(0.27);
+        imgV3.setScaleY(0.27);
 
         GridPane gridPane = new GridPane();
-       /*  VBox vBox1 = new VBox();
-        VBox vBox2 = new VBox();
-        VBox vBox3 = new VBox();
-        VBox vBox4 = new VBox();
-        VBox vBox5 = new VBox();
-        VBox vBox6 = new VBox();
-        VBox vBox7 = new VBox();
-        VBox vBox8 = new VBox();*/
+
         // Initialize and add pieces to the board
         //start
         Board[][] board = new Board[8][8];
@@ -38,12 +45,12 @@ public class Play extends Application{
 
                     //Inserting Pawns
                     if(i==1 ||i==6){
-                        Pawn pawn=null;
+                        Pawn pawn = new Pawn();
                         if(i==1){
-                            pawn = new Pawn("black");
+                            pawn.color = "black";
                         }
                         if(i==6){   
-                            pawn = new Pawn("white");
+                            pawn.color = "white";
                         }
                         board[i][j] = pawn;
                         
@@ -52,101 +59,115 @@ public class Play extends Application{
     
                     //Inserting Rooks
                     else if((i==0&&(j==0||j==7))||(i==7&&(j==0||j==7))){
-                        Rook rook=null;
+                        Rook rook = new Rook();
                         if(i==0){
-                            rook = new Rook("black");
+                            rook.color = "black";
+                            rook.name = "Rook";
+
                         }
                         else if(i==7){
-                            rook = new Rook("white");
+                            rook.color = "white";
                         }
+                        
                         board[i][j] = rook;
+
+                        
                     }
                     
                     //Inserting Bishops
                     else if((i==0&&(j==2||j==5))||(i==7&&(j==2||j==5))){
-                        Bishop bishop=null;
+                        Bishop bishop = new Bishop();
                         if(i==0){
-                            bishop = new Bishop("black");
+                            bishop.color = "black";
                         }
                         else if(i==7){
-                            bishop = new Bishop("white");
+                            bishop.color = "white";
                         }
                                             
                         board[i][j] = bishop;
                         
                     }
-
                     //Inserting Knight
                     else if((i==0&&(j==1||j==6))||(i==7&&(j==1||j==6))){
-                        Knight knight=null;
+                        Knight knight = new Knight();
                         if(i==0){
-                            knight = new Knight( "black");
-                            
+                            knight.color = "black";
+                            knight.name = "Knight";
                            
                         }
                         else if(i==7){
-                            knight = new Knight( "white");
+                            knight.color = "white";
                         }
                         board[i][j] = knight;
+                        
+                        
                     }
-
                     //Inserting King
                     else if((i==0&&j==4)||(i==7&&j==4)){
-                        King king=null;
+                        King king = new King();
+                      
                         if(i==0){
-                            king = new King("black");
+                            king.color = "black";
                             
                         }
                         else if(i==7){
-                            king = new King("white");
+                            king.color = "white";
                         }
                         board[i][j] = king;
+                        
                     }
-
                     //Inserting Queen
                     else if((i==0&&j==3)||(i==7&&j==3)){
-                        Queen queen=null;
+                        Queen queen = new Queen();
                         if(i==0){
-                            queen = new Queen("black");
+                            queen.color = "black";
                         }
                         else if(i==7){
-                            queen = new Queen("white");
+                            queen.color = "white";
                         }
                         board[i][j] = queen;
+                        
                     }
-
                     //Inserting Blank spaces
                     else{
                         Blank blank = new Blank();
                         board[i][j] = blank;
-                    } 
+                       
+                    }
                     
-                    board[i][j].setScaleX(0.1);
-                    board[i][j].setScaleY(0.1);
+                    board[i][j].setWidth(95);
+                    board[i][j].setHeight(95);
                     board[i][j].setFill(((i+j)%2==1)?(Color.CORAL):(Color.WHEAT));
-                    //end
+                    gridPane.add(board[i][j],i,j);
+                     
+                    
+                //end
+            
             }
         }
-    //    Board temp = board[1][2];
-    //    board[1][2] = board[2][2];
-    //    board[2][2] = temp;
+        StackPane stackP1 = new StackPane();
+        stackP1.getChildren().addAll(board[4][0],imgV1);
+        stackP1.setLayoutX(300);
+        stackP1.setLayoutY(-80);
 
-        fillGrid(board,gridPane);
-        Group group = new Group(gridPane);
+        StackPane stackP2 = new StackPane();
+        stackP2.getChildren().addAll(board[3][0],imgV2);
+        stackP2.setLayoutX(192);
+        stackP2.setLayoutY(-80);
+
+        StackPane stackP3 = new StackPane();
+        stackP3.getChildren().addAll(board[2][0],imgV3);
+        stackP3.setLayoutX(110);
+        stackP3.setLayoutY(-80);
+        
+
+        Group group = new Group(gridPane,stackP1,stackP2,stackP3);
+        group.setLayoutX(100);
+        group.setLayoutY(70);
+
         Scene scene = new Scene(group);
-        
         stage.setScene(scene);
-        scene.setFill(Color.BISQUE);
-        
         stage.show();
-    }
-    void fillGrid(Board board[][],GridPane gridPane){
-        for(int i=0;i<8;i++){
-            for(int j=0;j<8;j++){
-                
-                gridPane.add(board[i][j].getImageView(),j,i);
-            }
-        }
     }
     
 }
