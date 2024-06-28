@@ -138,7 +138,7 @@ class chess{
 class Pieces{
 	Scanner sc = new Scanner(System.in);
 	int p1,p2;
-	String star = "[   *   ]";
+	String hash = "[   #   ]";
 	String blank = "[  ---  ]";
 	Pieces temp;
 	boolean firstMove = true;
@@ -147,7 +147,7 @@ class Pieces{
 	String color;	//black=0 & white=1
 	String name;
 	void move(Pieces[][] board,int p1,int p2){
-		System.out.print("Enter your move(Ex: *1*,*2*,*3*,*4*) : ");
+		System.out.print("Enter your move(Ex: #1#,#2#,#3#,#4#) : ");
 		String unit = sc.next();
 
 		for(int i=0; i<board.length;i++){
@@ -166,7 +166,7 @@ class Pieces{
 	void clean(Pieces[][] board){
 		for(int i=0; i<board.length; i++){
 			for(int j=0; j<board[i].length; j++){
-				if(board[i][j].name.contains("*")){
+				if(board[i][j].name.contains("#")){
 					board[i][j].name = blank;
 				}
 			}
@@ -214,22 +214,22 @@ class Rook extends Pieces{
 		while(i<8){
 			//east
 			if(east<8 && board[p1][east].name == blank){
-				board[p1][east].name = "[  *"+pnum++ +"*  ]";
+				board[p1][east].name = "[  #"+pnum++ +"#  ]";
 				east++;
 			}
 			//west
 			if(west>=0 && board[p1][west].name == blank){
-				board[p1][west].name = "[  *"+pnum++ +"*  ]";
+				board[p1][west].name = "[  #"+pnum++ +"#  ]";
 				west--;
 			}
 			//north
 			if(north>=0 && board[north][p2].name == blank){
-				board[north][p2].name = "[  *"+pnum++ +"*  ]";
+				board[north][p2].name = "[  #"+pnum++ +"#  ]";
 				north--;
 			}
 			//south
 			if(south<8 && board[south][p2].name == blank){
-				board[south][p2].name = "[  *"+pnum++ +"*  ]";
+				board[south][p2].name = "[  #"+pnum++ +"#  ]";
 				south++;
 			}
 			i++;
@@ -243,37 +243,37 @@ class Knight extends Pieces{
 		int pnum = 1;
 		if((a-2)>=0){
 			if(b-1>=0 && board[a-2][b-1].name==blank){
-				board[a-2][b-1].name = "[  *"+pnum++ +"*  ]";
+				board[a-2][b-1].name = "[  #"+pnum++ +"#  ]";
 			}
 			if(b+1<8 && board[a-2][b+1].name==blank){
-				board[a-2][b+1].name = "[  *"+pnum++ +"*  ]";
+				board[a-2][b+1].name = "[  #"+pnum++ +"#  ]";
 			}
 			
 		}
 		if((b-2)>=0){
 			if(a-1>=0 && board[a-1][b-2].name==blank){
-				board[a-1][b-2].name = "[  *"+pnum++ +"*  ]";
+				board[a-1][b-2].name = "[  #"+pnum++ +"#  ]";
 			}
 			if(a+1<8 && board[a+1][b-2].name==blank){
-				board[a+1][b-2].name = "[  *"+pnum++ +"*  ]";
+				board[a+1][b-2].name = "[  #"+pnum++ +"#  ]";
 			}
 			
 		}
 		if((b+2)<8){
 			if(a-1>=0 && board[a-1][b+2].name==blank){
-				board[a-1][b+2].name = "[  *"+pnum++ +"*  ]";
+				board[a-1][b+2].name = "[  #"+pnum++ +"#  ]";
 			}
 			if(a+1<8 && board[a+1][b+2].name==blank){
-				board[a+1][b+2].name = "[  *"+pnum++ +"*  ]";
+				board[a+1][b+2].name = "[  #"+pnum++ +"#  ]";
 			}
 			
 		}
 		if((a+2)<8){
 			if(b-1>=0 && board[a+2][b-1].name==blank){
-				board[a+2][b-1].name = "[  *"+pnum++ +"*  ]";
+				board[a+2][b-1].name = "[  #"+pnum++ +"#  ]";
 			}
 			if(b+1<8 && board[a+2][b+1].name==blank){
-				board[a+2][b+1].name = "[  *"+pnum++ +"*  ]";
+				board[a+2][b+1].name = "[  #"+pnum++ +"#  ]";
 			}
 			
 		}	
@@ -304,7 +304,7 @@ class Bishop extends Pieces{
 		while(northWest){
 			if(nW1-1>=0 && nW2-1>=0){
 				if(board[nW1-1][nW2-1].name == blank){
-					board[nW1-1][nW2-1].name = "[  *"+pnum++ +"*  ]";
+					board[nW1-1][nW2-1].name = "[  #"+pnum++ +"#  ]";
 					System.out.println("North-West");
 					nW1--;
 					nW2--;
@@ -322,7 +322,7 @@ class Bishop extends Pieces{
 		while(northEast){
 			if(nE1-1>=0 && nE2+1<8){
 				if(board[nE1-1][nE2+1].name == blank){
-					board[nE1-1][nE2+1].name = "[  *"+pnum++ +"*  ]";
+					board[nE1-1][nE2+1].name = "[  #"+pnum++ +"#  ]";
 					System.out.println("North-East");
 					nE1--;
 					nE2++;
@@ -340,7 +340,7 @@ class Bishop extends Pieces{
 		while(southWest){
 			if(sW1+1<8 && sW2-1>=0){
 				if(board[sW1+1][sW2-1].name == blank){
-					board[sW1+1][sW2-1].name = "[  *"+pnum++ +"*  ]";
+					board[sW1+1][sW2-1].name = "[  #"+pnum++ +"#  ]";
 					System.out.println("South-West");
 					sW1++;
 					sW2--;
@@ -358,7 +358,7 @@ class Bishop extends Pieces{
 		while(southEast){
 			if(sE1+1<8 && sE2+1<8){
 				if(board[sE1+1][sE2+1].name == blank){
-					board[sE1+1][sE2+1].name = "[  *"+pnum++ +"*  ]";
+					board[sE1+1][sE2+1].name = "[  #"+pnum++ +"#  ]";
 					System.out.println("South-East");
 					sE1++;
 					sE2++;
@@ -387,7 +387,7 @@ class Queen extends Pieces{
 			int b = p2-1;
 			while(a>=0 && b>=0){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *1"+pnum++ +"  ]";
+					board[a][b].name = "[  #1"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -405,7 +405,7 @@ class Queen extends Pieces{
 			int b = p2;
 			while(a>=0){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *2"+pnum++ +"  ]";
+					board[a][b].name = "[  #2"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -421,7 +421,7 @@ class Queen extends Pieces{
 			int b = p2+1;
 			while(a>=0 && b<8){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *3"+pnum++ +"  ]";
+					board[a][b].name = "[  #3"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -437,7 +437,7 @@ class Queen extends Pieces{
 			int b = p2-1;
 			while(b>=0){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *4"+pnum++ +"  ]";
+					board[a][b].name = "[  #4"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -453,7 +453,7 @@ class Queen extends Pieces{
 			int b = p2+1;
 			while(b<8){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *5"+pnum++ +"  ]";
+					board[a][b].name = "[  #5"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -469,7 +469,7 @@ class Queen extends Pieces{
 			int b = p2-1;
 			while(a<8 && b>=0){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *6"+pnum++ +"  ]";
+					board[a][b].name = "[  #6"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -486,7 +486,7 @@ class Queen extends Pieces{
 			int b = p2;
 			while(a<8){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *7"+pnum++ +"  ]";
+					board[a][b].name = "[  #7"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -501,7 +501,7 @@ class Queen extends Pieces{
 			int b = p2+1;
 			while(a<8 && b<8){
 				if(board[a][b].name==blank){
-					board[a][b].name = "[  *8"+pnum++ +"  ]";
+					board[a][b].name = "[  #8"+pnum++ +"  ]";
 				}
 				else{
 					break;
@@ -522,7 +522,7 @@ class King extends Pieces{
 			for(int j=p2-1;j<=p2+1;j++){
 				if(j<8 && j>=0){
 					if(board[i][j].name == blank){
-						board[i][j].name = "[  *"+pnum++ +"*  ]";
+						board[i][j].name = "[  #"+pnum++ +"#  ]";
 					}
 				}
 			}
@@ -543,7 +543,7 @@ class Pawn extends Pieces{
 					if(a>=0 && a<8){
 						if(board[a][b].name == blank){
 									
-							board[a][b].name = star;
+							board[a][b].name = hash;
 						} 
 					}
 				}
@@ -554,7 +554,7 @@ class Pawn extends Pieces{
 								
 						if(board[a][b].name == blank){
 								
-							board[a][b].name = star;
+							board[a][b].name = hash;
 						} 
 					}
 				}
@@ -568,7 +568,7 @@ class Pawn extends Pieces{
                 if(a>=0 && a<8){
                     if(board[a][b].name == blank){
                                 
-                        board[a][b].name = star;
+                        board[a][b].name = hash;
                     } 
                 }
             }
@@ -579,7 +579,7 @@ class Pawn extends Pieces{
 								
 						if(board[a][b].name == blank){
 								
-							board[a][b].name = star;
+							board[a][b].name = hash;
 						} 
 					}
 				}
@@ -592,14 +592,14 @@ class Pawn extends Pieces{
 		int unit = sc.nextInt();
 
 		if(board[p1][p2].color == "black" && (p1+unit)<8){
-			if(board[p1+unit][p2].name == star){
+			if(board[p1+unit][p2].name == hash){
 				temp = board[p1+unit][p2];
 				board[p1+unit][p2] = board[p1][p2];
 				board[p1][p2] = temp;
 			}
 		}
 		else if(board[p1][p2].color == "white" && (p1-unit)>=0){
-			if(board[p1-unit][p2].name == star){
+			if(board[p1-unit][p2].name == hash){
 				temp = board[p1-unit][p2];
 				board[p1-unit][p2] = board[p1][p2];
 				board[p1][p2] = temp;
