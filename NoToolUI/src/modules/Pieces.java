@@ -1,20 +1,20 @@
 package modules;
-
 import java.util.Scanner;
+
 
 public class Pieces extends Board{
 
-	
+	String name;
+	String color;
+	String blank = "[  ---  ]";
     Scanner sc = new Scanner(System.in);
 	int p1,p2;
-	String star = "[   *   ]";
-	String blank = "[  ---  ]";
 	Pieces temp;
 	boolean firstMove = true;
 	private int movNum = 0;
 	String target;
-	String color;	//black=0 & white=1
-	String name;
+	String star;
+
 	void move(Pieces[][] board,int p1,int p2){
 		System.out.print("Enter your move(Ex: *1*,*2*,*3*,*4*) : ");
 		String unit = sc.next();
