@@ -317,7 +317,7 @@ class Bishop extends Pieces{
 				northWest = false;
 			}
 		}
-
+		
 		//northEast
 		while(northEast){
 			if(nE1-1>=0 && nE2+1<8){
@@ -378,7 +378,138 @@ class Bishop extends Pieces{
 }
 class Queen extends Pieces{
 	
-	void possibleMoves(Pieces[][] board){
+	void possibleMoves(Pieces[][] board,int p1,int p2){
+		
+		//NorthWest
+		{
+			int pnum = 1;
+			int a = p1-1;
+			int b = p2-1;
+			while(a>=0 && b>=0){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *1"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				a--;
+				b--;
+			}
+
+		}
+
+		//North
+		{	
+			int pnum = 1;
+			int a = p1-1;
+			int b = p2;
+			while(a>=0){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *2"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				a--;
+			}
+		}
+
+		//NorthEast
+		{
+			int pnum = 1;
+			int a = p1-1;
+			int b = p2+1;
+			while(a>=0 && b<8){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *3"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				a--;
+				b++;
+			}
+		}
+		//West
+		{
+			int pnum = 1;
+			int a = p1;
+			int b = p2-1;
+			while(b>=0){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *4"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				b--;
+			}
+		}
+
+		//East
+		{	
+			int pnum = 1;
+			int a = p1;
+			int b = p2+1;
+			while(b<8){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *5"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				b++;
+			}
+		}
+
+		//SouthWest
+		{
+			int pnum = 1;
+			int a = p1+1;
+			int b = p2-1;
+			while(a<8 && b>=0){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *6"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				a++;
+				b--;
+			}
+		}
+
+		//South
+		{
+			int pnum = 1;
+			int a = p1+1;
+			int b = p2;
+			while(a<8){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *7"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				a++;
+			}
+		}
+		//SouthEast
+		{
+			int pnum = 1;
+			int a = p1+1;
+			int b = p2+1;
+			while(a<8 && b<8){
+				if(board[a][b].name==blank){
+					board[a][b].name = "[  *8"+pnum++ +"  ]";
+				}
+				else{
+					break;
+				}
+				a++;
+				b++;
+			}
+		}
 		
     }
 }
