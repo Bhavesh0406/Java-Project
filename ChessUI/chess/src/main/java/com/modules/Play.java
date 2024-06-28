@@ -21,7 +21,7 @@ public class Play extends Application{
 
 
         GridPane gridPane = new GridPane();
-
+        
         // Initialize and add pieces to the board
         //start
         Board[][] board = new Board[8][8];
@@ -121,18 +121,24 @@ public class Play extends Application{
                     
                     board[i][j].setWidth(95);
                     board[i][j].setHeight(95);
-                    board[i][j].setFill(((i+j)%2==0)?(Color.CORAL):(Color.WHEAT));
-                    gridPane.add(board[i][j],i,j);
+                    board[i][j].setFill(((i+j)%2==1)?(Color.CORAL):(Color.WHEAT));
+                    gridPane.add(board[i][j],j,i);
                      
                     
                 //end
             
             }
         }
+        Image image = new Image("images/b_king.png");
+        ImageView imageView = new ImageView(image);
         
-       
+        imageView.setLayoutX(300);
+        imageView.setLayoutY(-80);
+        imageView.setScaleX(0.5);
+        imageView.setScaleY(0.5);
+        StackPane stackPane = new StackPane(board[0][4],imageView);
 
-        Group group = new Group(gridPane);
+        Group group = new Group(gridPane,stackPane);
         group.setLayoutX(100);
         group.setLayoutY(70);
 
