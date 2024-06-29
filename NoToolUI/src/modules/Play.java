@@ -1,10 +1,13 @@
 package modules;
 
 import javafx.application.Application;
+import javafx.event.EventHandler;
 import javafx.scene.Group;
 import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class Play extends Application{
@@ -109,30 +112,42 @@ public class Play extends Application{
                         board[i][j] = blank;
                     } 
                     
-                    board[i][j].setScaleX(0.1);
-                    board[i][j].setScaleY(0.1);
-                    board[i][j].setFill(((i+j)%2==1)?(Color.CORAL):(Color.WHEAT));
+                   
+                    
                     
             }
         }
-    //    Board temp = board[1][2];
-    //    board[1][2] = board[2][2];
-    //    board[2][2] = temp;
+        //Board temp = board[1][2];
+        //board[1][2] = board[2][2];
+        //board[2][2] = temp;
+        
 
         fillGrid(board,gridPane);
+        board[0][0].getImageView().setOnMouseClicked(event -> {
+
+            System.out.println("Black Rook");
+        });
+
         Group group = new Group(gridPane);
         Scene scene = new Scene(group);
         
         stage.setScene(scene);
-        scene.setFill(Color.BISQUE);
+        
         
         stage.show();
     }
     void fillGrid(Board board[][],GridPane gridPane){
+        Rectangle[][] sqr = new Rectangle[8][8];
         for(int i=0;i<8;i++){
             for(int j=0;j<8;j++){
+                sqr[i][j] = new Rectangle(95,95);
+                sqr[i][j].setFill(((i+j)%2==0)?(Color.WHEAT):(Color.CORAL));
+                StackPane stackPane = new StackPane();
+                stackPane.getChildren().add(sqr[i][j]);
                 
-                gridPane.add(board[i][j].getImageView(),j,i);
+                stackPane.getChildren().add(board[i][j].getImageView());
+                
+                gridPane.add(stackPane,j,i);
             }
         }
     }

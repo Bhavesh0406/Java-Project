@@ -14,9 +14,11 @@ public class Rook extends Pieces{
 		this.color = color;
 		if(this.color=="black"){
 			imageView = new ImageView(new Image(BLACK));
+			
 		}
 		else{
 			imageView = new ImageView(new Image(WHITE));
+			
 		}
 		//this.imageView.setScaleX(0.2);
 		//this.imageView.setScaleY(0.2);
@@ -24,8 +26,8 @@ public class Rook extends Pieces{
     public ImageView getImageView(){
 		imageView.setScaleX(0.5);
 		imageView.setScaleY(0.5);
-		imageView.setFitWidth(95);
-		imageView.setFitHeight(95);
+		imageView.setFitWidth(75);
+		imageView.setFitHeight(75);
         return imageView;
     }
 }
