@@ -23,8 +23,8 @@ public class Knight extends Pieces{
     public ImageView getImageView(){
 		imageView.setScaleX(0.5);
 		imageView.setScaleY(0.5);
-		imageView.setFitWidth(95);
-		imageView.setFitHeight(95);
+		imageView.setFitWidth(85);
+		imageView.setFitHeight(85);
         return imageView;
     }
 }
