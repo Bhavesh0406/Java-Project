@@ -11,7 +11,8 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class Play extends Application{
-
+    Board[][] board = new Board[8][8];
+    Rectangle[][] sqr = new Rectangle[8][8];
     @Override
     public void start(Stage stage) {
         stage.setTitle("Chess Board");
@@ -22,7 +23,7 @@ public class Play extends Application{
 
         GridPane gridPane = new GridPane();
         // Initialize and add pieces to the board
-        Board[][] board = new Board[8][8];
+        
       
             for(int i=0; i<8; i++){
                 for(int j=0; j<8; j++){
@@ -107,10 +108,10 @@ public class Play extends Application{
                     }
 
                     //Inserting Blank spaces
-                    else{
+                    /*else{
                         Blank blank = new Blank();
                         board[i][j] = blank;
-                    } 
+                    } */
                     
                    
                     
@@ -123,21 +124,16 @@ public class Play extends Application{
         
 
         fillGrid(board,gridPane);
-        board[0][0].getImageView().setOnMouseClicked(event -> {
-
-            System.out.println("Black Rook");
-        });
-
+        
         Group group = new Group(gridPane);
         Scene scene = new Scene(group);
         
         stage.setScene(scene);
         
-        
         stage.show();
     }
     void fillGrid(Board board[][],GridPane gridPane){
-        Rectangle[][] sqr = new Rectangle[8][8];
+        
         for(int i=0;i<8;i++){
             for(int j=0;j<8;j++){
                 sqr[i][j] = new Rectangle(95,95);
@@ -145,9 +141,11 @@ public class Play extends Application{
                 StackPane stackPane = new StackPane();
                 stackPane.getChildren().add(sqr[i][j]);
                 
-                stackPane.getChildren().add(board[i][j].getImageView());
-                
+                if(i<2 || i>5){
+                    stackPane.getChildren().add(board[i][j].getImageView());
+                }
                 gridPane.add(stackPane,j,i);
+                
             }
         }
     }
