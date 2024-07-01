@@ -3,6 +3,7 @@ package modules;
 import javafx.application.Application;
 import javafx.event.EventHandler;
 import javafx.scene.Group;
+import javafx.scene.Node;
 import javafx.scene.Scene;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.StackPane;
@@ -11,8 +12,10 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class Play extends Application{
+    int p1,p2;
     Board[][] board = new Board[8][8];
     Rectangle[][] sqr = new Rectangle[8][8];
+    GridPane gridPane = new GridPane();
     @Override
     public void start(Stage stage) {
         stage.setTitle("Chess Board");
@@ -21,7 +24,7 @@ public class Play extends Application{
         stage.setResizable(false);
 
 
-        GridPane gridPane = new GridPane();
+        
         // Initialize and add pieces to the board
         
       
@@ -108,10 +111,11 @@ public class Play extends Application{
                     }
 
                     //Inserting Blank spaces
-                    /*else{
-                        Blank blank = new Blank();
-                        board[i][j] = blank;
-                    } */
+                    else{
+                        Marked marked = new Marked();
+                        board[i][j] = marked;
+                        board[i][j].isBlank = true;
+                    } 
                     
                    
                     
@@ -125,10 +129,12 @@ public class Play extends Application{
 
         fillGrid(board,gridPane);
         
+
         Group group = new Group(gridPane);
         Scene scene = new Scene(group);
         
         stage.setScene(scene);
+        
         
         stage.show();
     }
@@ -144,10 +150,39 @@ public class Play extends Application{
                 if(i<2 || i>5){
                     stackPane.getChildren().add(board[i][j].getImageView());
                 }
-                gridPane.add(stackPane,j,i);
                 
+                 stackPane.getChildren().add(board[i][j].getCircle());
+                
+                gridPane.add(stackPane,j,i);
+
+                gridPane.setOnMouseClicked(event -> {
+                    System.out.println("selected");
+                     Node clickedNode = event.getPickResult().getIntersectedNode();
+                    while (clickedNode != null && clickedNode != gridPane && GridPane.getRowIndex(clickedNode) == null) {
+                        clickedNode = clickedNode.getParent();
+                    }
+                    if(GridPane.getRowIndex(clickedNode)!=null){
+                        Integer row = GridPane.getRowIndex(clickedNode);
+                        Integer column = GridPane.getColumnIndex(clickedNode);
+                        p1 = row;
+                        p2 = column;
+                        clean();
+                        board[p1][p2].possibleMoves(board,p1,p2);
+                    
+                    }
+                });
             }
         }
+        //board[2][4].getCircle().setOpacity(1);
     }
+    public void clean(){
+        for(int i=0;i<8;i++){
+           for(int j=0;j<8;j++){
+              board[i][j].getCircle().setOpacity(0);
+           }
+        }
+     }
+    
+        
     
 }

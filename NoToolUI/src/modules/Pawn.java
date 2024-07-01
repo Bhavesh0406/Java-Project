@@ -3,6 +3,7 @@ package modules;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 
+
 public class Pawn extends Pieces{
     private ImageView imageView;
 	private static final String BLACK = "assets/images/b_pawn.png";
@@ -10,14 +11,75 @@ public class Pawn extends Pieces{
 	String color;	//black or white
 	String name;
 	
+	
 	public Pawn(String color){
 		this.color = color;
-		if(this.color=="black"){
+		if(color=="black"){
 			imageView = new ImageView(new Image(BLACK));
 		}
 		else{
 			imageView = new ImageView(new Image(WHITE));
 		}
+		
+	}
+	void possibleMoves(Board[][] board,int p1,int p2){
+		
+		int a = p1;
+		int b = p2;
+		System.out.println(color);
+		if(board[p1][p2].firstMove){
+			
+			for(int i =0; i<2; i++){
+				if(color=="black"){
+					
+					a++;    
+					if(a>=0 && a<8){
+						if(color=="black"){
+							System.out.println("Possible Moves : "+a+","+b);
+							System.out.println(board[a][b].getCircle());
+							board[a][b].getCircle().setOpacity(1.0);
+						} 
+					}
+				}
+				else if(color =="white"){
+                    // next line increases 'a' to select next box in white pawn peices
+					a--;
+					if(a>=0 && a<8){
+								
+						if(board[a][b].isBlank){
+							System.out.println("Possible Moves : "+a+","+b);
+							board[a][b].getCircle().setOpacity(1.0);
+						} 
+					}
+				}
+			}
+		}
+		else{
+			
+            if(color == "black"){
+                // next line increases 'a' to select next box in black pawn peices	
+                a++;    
+                if(a>=0 && a<8){
+                    if(board[a][b].isBlank){
+						System.out.println("Possible Moves : "+a+","+b);
+						board[a][b].getCircle().setOpacity(1.0);
+						//return arr1;
+                    } 
+                }
+            }
+            else if(color =="white"){
+                    // next line increases 'a' to select next box in white pawn peices
+					a--;
+					if(a>=0 && a<8){
+								
+						if(board[a][b].isBlank){	
+							System.out.println("Possible Moves : "+a+","+b);
+							board[a][b].getCircle().setOpacity(1.0);
+							//return arr1;
+						} 
+					}
+				}
+        }
 		
 	}
     public ImageView getImageView(){
@@ -27,4 +89,8 @@ public class Pawn extends Pieces{
 		imageView.setFitHeight(70);
         return imageView;
     }
+	String getColor(){
+		
+		return color;
+	}
 }

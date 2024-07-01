@@ -2,25 +2,41 @@ package modules;
 
 import javafx.scene.image.ImageView;
 import javafx.scene.paint.Color;
+import javafx.scene.shape.Circle;
 import javafx.scene.shape.Rectangle;
 import javafx.scene.image.Image;
 
 
 public class Board {
-    String color;
+   String color;
+   boolean firstMove = true;
+   double opVal = 0.0;
+   boolean isMarked = false;
+   Circle circle = new Circle();
+   boolean isBlank = true;
+   ImageView imageView =new ImageView(new Image("assets/images/b_king.png"));
+   public ImageView getImageView(){
+      return null;
+   }
+   public Circle getCircle(){
+     return circle;
+   }
 
-    ImageView imageView =new ImageView(new Image("assets/images/b_king.png"));
-    public ImageView getImageView(){
-       return null;
-    }
+   Rectangle rectangle = new Rectangle(95,95);
+   public Rectangle getRectangle(){
+      Rectangle rectangle = new Rectangle(95,95);
+      rectangle.setFill(Color.TRANSPARENT);
+      return rectangle;
+   }
+   void mark(boolean val){
+      
+   }
+   void possibleMoves(Board[][] board,int p1,int p2){
 
-    Rectangle rectangle = new Rectangle(95,95);
-    public Rectangle getRectangle(){
-        Rectangle rectangle = new Rectangle(95,95);
-        rectangle.setFill(Color.TRANSPARENT);
-        return rectangle;
-     }
-    
+   }
+   String getColor(){
+		return color;
+	}
     
 }
 
