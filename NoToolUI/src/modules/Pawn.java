@@ -38,6 +38,7 @@ public class Pawn extends Pieces{
 							System.out.println("Possible Moves : "+a+","+b);
 							System.out.println(board[a][b].getCircle());
 							board[a][b].getCircle().setOpacity(1.0);
+							board[a][b].isMarked = true;
 						} 
 					}
 				}
@@ -49,6 +50,7 @@ public class Pawn extends Pieces{
 						if(board[a][b].isBlank){
 							System.out.println("Possible Moves : "+a+","+b);
 							board[a][b].getCircle().setOpacity(1.0);
+							board[a][b].isMarked = true;
 						} 
 					}
 				}
@@ -63,6 +65,7 @@ public class Pawn extends Pieces{
                     if(board[a][b].isBlank){
 						System.out.println("Possible Moves : "+a+","+b);
 						board[a][b].getCircle().setOpacity(1.0);
+						board[a][b].isMarked = true;
 						//return arr1;
                     } 
                 }
@@ -75,6 +78,7 @@ public class Pawn extends Pieces{
 						if(board[a][b].isBlank){	
 							System.out.println("Possible Moves : "+a+","+b);
 							board[a][b].getCircle().setOpacity(1.0);
+							board[a][b].isMarked = true;
 							//return arr1;
 						} 
 					}

@@ -25,5 +25,6 @@ public class Marked extends Pieces {
         }
         circle.setOpacity(opVal);
     }
+    
 }
     

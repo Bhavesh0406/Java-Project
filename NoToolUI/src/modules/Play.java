@@ -12,6 +12,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
 public class Play extends Application{
+    int pre_p1,pre_p2;
     int p1,p2;
     Board[][] board = new Board[8][8];
     Rectangle[][] sqr = new Rectangle[8][8];
@@ -126,9 +127,36 @@ public class Play extends Application{
         //board[1][2] = board[2][2];
         //board[2][2] = temp;
         
+        fillGrid();
 
-        fillGrid(board,gridPane);
-        
+        gridPane.setOnMouseClicked(event -> {
+            System.out.println("selected");
+             Node clickedNode = event.getPickResult().getIntersectedNode();
+            while (clickedNode != null && clickedNode != gridPane && GridPane.getRowIndex(clickedNode) == null) {
+                clickedNode = clickedNode.getParent();
+            }
+            if(GridPane.getRowIndex(clickedNode)!=null){
+                Integer row = GridPane.getRowIndex(clickedNode);
+                Integer column = GridPane.getColumnIndex(clickedNode);
+                p1 = row;
+                p2 = column;
+                if(board[p1][p2].isMarked){
+                     System.out.println(board[p1][p2]);
+                    int a=p1,b=p2;
+                      move(a,b);
+                      gridPane.getChildren().clear();
+                      display();
+                }
+                else{
+                    clean();
+                    System.out.println(board[p1][p2]);
+                    board[p1][p2].possibleMoves(board,p1,p2);
+                    pre_p1 = p1;
+                    pre_p2 = p2;
+               }
+                
+            }
+        });
 
         Group group = new Group(gridPane);
         Scene scene = new Scene(group);
@@ -138,7 +166,20 @@ public class Play extends Application{
         
         stage.show();
     }
-    void fillGrid(Board board[][],GridPane gridPane){
+    void display(){
+        for(int i=0;i<8;i++){
+            for(int j=0;j<8;j++){
+                StackPane stackPane = new StackPane();
+                stackPane.getChildren().add(sqr[i][j]);
+                if(board[i][j].getImageView()!=null){
+                    stackPane.getChildren().add(board[i][j].getImageView());
+                }
+                stackPane.getChildren().add(board[i][j].getCircle());
+                gridPane.add(stackPane,j,i);
+            }
+        }
+    }
+    void fillGrid(){
         
         for(int i=0;i<8;i++){
             for(int j=0;j<8;j++){
@@ -147,42 +188,34 @@ public class Play extends Application{
                 StackPane stackPane = new StackPane();
                 stackPane.getChildren().add(sqr[i][j]);
                 
-                if(i<2 || i>5){
+                //if(i<2 || i>5 ){
+                if(board[i][j].getImageView()!=null){
                     stackPane.getChildren().add(board[i][j].getImageView());
                 }
                 
-                 stackPane.getChildren().add(board[i][j].getCircle());
+                stackPane.getChildren().add(board[i][j].getCircle());
                 
                 gridPane.add(stackPane,j,i);
-
-                gridPane.setOnMouseClicked(event -> {
-                    System.out.println("selected");
-                     Node clickedNode = event.getPickResult().getIntersectedNode();
-                    while (clickedNode != null && clickedNode != gridPane && GridPane.getRowIndex(clickedNode) == null) {
-                        clickedNode = clickedNode.getParent();
-                    }
-                    if(GridPane.getRowIndex(clickedNode)!=null){
-                        Integer row = GridPane.getRowIndex(clickedNode);
-                        Integer column = GridPane.getColumnIndex(clickedNode);
-                        p1 = row;
-                        p2 = column;
-                        clean();
-                        board[p1][p2].possibleMoves(board,p1,p2);
-                    
-                    }
-                });
             }
         }
         //board[2][4].getCircle().setOpacity(1);
     }
+
     public void clean(){
         for(int i=0;i<8;i++){
            for(int j=0;j<8;j++){
-              board[i][j].getCircle().setOpacity(0);
+                board[i][j].getCircle().setOpacity(0);
            }
         }
      }
-    
+     public void move(int a,int b){
+        board[pre_p1][pre_p2].firstMove = false;
+        System.out.println("Swaping");
+        board[a][b].getCircle().setOpacity(0);
+        Board temp = board[a][b];
+        board[a][b] = board[pre_p1][pre_p2];
+        board[pre_p1][pre_p2] = temp;
         
-    
+    }
+
 }

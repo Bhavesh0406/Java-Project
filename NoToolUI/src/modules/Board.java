@@ -13,7 +13,7 @@ public class Board {
    double opVal = 0.0;
    boolean isMarked = false;
    Circle circle = new Circle();
-   boolean isBlank = true;
+   boolean isBlank;
    ImageView imageView =new ImageView(new Image("assets/images/b_king.png"));
    public ImageView getImageView(){
       return null;
