@@ -18,7 +18,6 @@ public class Bishop extends Pieces{
 		else{
 			imageView = new ImageView(new Image(WHITE_BISHOP));
 		}
-		
 	}
     public ImageView getImageView(){
 		imageView.setScaleX(0.5);
