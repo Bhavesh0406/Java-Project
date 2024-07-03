@@ -20,6 +20,147 @@ public class Queen extends Pieces{
 		}
 		
 	}
+	void possibleMoves(Board[][] board,int p1,int p2){
+		
+		//NorthWest
+		{
+			
+			int a = p1-1;
+			int b = p2-1;
+			while(a>=0 && b>=0){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				a--;
+				b--;
+			}
+		}
+
+		//North
+		{	
+			
+			int a = p1-1;
+			int b = p2;
+			while(a>=0){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				a--;
+			}
+		}
+
+		//NorthEast
+		{
+			
+			int a = p1-1;
+			int b = p2+1;
+			while(a>=0 && b<8){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				a--;
+				b++;
+			}
+		}
+		//West
+		{
+			
+			int a = p1;
+			int b = p2-1;
+			while(b>=0){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				b--;
+			}
+		}
+
+		//East
+		{	
+			
+			int a = p1;
+			int b = p2+1;
+			while(b<8){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				b++;
+			}
+		}
+
+		//SouthWest
+		{
+			
+			int a = p1+1;
+			int b = p2-1;
+			while(a<8 && b>=0){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				a++;
+				b--;
+			}
+		}
+
+		//South
+		{
+			
+			int a = p1+1;
+			int b = p2;
+			while(a<8){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				a++;
+			}
+		}
+		//SouthEast
+		{
+			
+			int a = p1+1;
+			int b = p2+1;
+			while(a<8 && b<8){
+				if(board[a][b].isBlank){
+					board[a][b].getCircle().setOpacity(1);
+					board[a][b].isMarked = true;
+				}
+				else{
+					break;
+				}
+				a++;
+				b++;
+			}
+		}
+		
+    }
     public ImageView getImageView(){
 		imageView.setScaleX(0.5);
 		imageView.setScaleY(0.5);

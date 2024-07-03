@@ -20,9 +20,45 @@ public class Rook extends Pieces{
 			imageView = new ImageView(new Image(WHITE));
 			
 		}
-		//this.imageView.setScaleX(0.2);
-		//this.imageView.setScaleY(0.2);
+		
 	}
+	void possibleMoves(Board[][] board,int p1,int p2){
+		int east,west,north,south,i;
+		east = p2+1;
+		west = p2-1;
+		north = p1-1;
+		south = p1+1;
+		i = 1;
+		
+		System.out.println("Inside Rook possible moves");
+		while(i<8){
+			//east
+			if(east<8 && board[p1][east].isBlank){
+				board[p1][east].getCircle().setOpacity(1);
+				board[p1][east].isMarked = true;
+				east++;
+			}
+			//west
+			if(west>=0 && board[p1][west].isBlank){
+				board[p1][west].getCircle().setOpacity(1);
+				board[p1][west].isMarked = true;
+				west--;
+			}
+			//north
+			if(north>=0 && board[north][p2].isBlank){
+				board[north][p2].getCircle().setOpacity(1);
+				board[north][p2].isMarked = true;
+				north--;
+			}
+			//south
+			if(south<8 && board[south][p2].isBlank){
+				board[south][p2].getCircle().setOpacity(1);
+				board[south][p2].isMarked = true;
+				south++;
+			}
+			i++;
+		}
+    }
     public ImageView getImageView(){
 		imageView.setScaleX(0.5);
 		imageView.setScaleY(0.5);
