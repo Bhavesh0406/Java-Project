@@ -21,6 +21,22 @@ public class King extends Pieces{
 		}
 		
 	}
+
+	void possibleMoves(Board[][] board,int p1,int p2){
+		
+		for(int i=p1-1;i<=p1+1;i++){
+			if(i<8 && i>=0 )
+			for(int j=p2-1;j<=p2+1;j++){
+				if(j<8 && j>=0){
+					if(board[i][j].isBlank){
+						board[i][j].getCircle().setOpacity(1.0);
+						board[i][j].isMarked = true;
+					}
+				}
+			}
+		}
+    }
+
     public ImageView getImageView(){
 		imageView.setScaleX(0.5);
 		imageView.setScaleY(0.5);
