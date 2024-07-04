@@ -1,8 +1,6 @@
 package modules;
-
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-
 
 public class Pawn extends Pieces{
     private ImageView imageView;
@@ -26,27 +24,25 @@ public class Pawn extends Pieces{
 		
 		int a = p1;
 		int b = p2;
-		System.out.println(color);
+		System.out.println(board[p1][p2].color);
 		if(board[p1][p2].firstMove){
-			
 			for(int i =0; i<2; i++){
 				if(color=="black"){
-					
 					a++;    
+					//System.out.println(board[a][b].color);
 					if(a>=0 && a<8){
-						if(color=="black"){
+						if(board[a][b].isBlank){
 							System.out.println("Possible Moves : "+a+","+b);
 							System.out.println(board[a][b].getCircle());
 							board[a][b].getCircle().setOpacity(1.0);
 							board[a][b].isMarked = true;
-						} 
+						}
 					}
 				}
 				else if(color =="white"){
                     // next line increases 'a' to select next box in white pawn peices
 					a--;
 					if(a>=0 && a<8){
-								
 						if(board[a][b].isBlank){
 							System.out.println("Possible Moves : "+a+","+b);
 							board[a][b].getCircle().setOpacity(1.0);

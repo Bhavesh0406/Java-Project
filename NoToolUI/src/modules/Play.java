@@ -13,6 +13,8 @@ import javafx.stage.Stage;
 
 public class Play extends Application{
     int pre_p1,pre_p2;
+    int movNo = 1;
+    boolean action =false;
     int p1,p2;
     Board[][] board = new Board[8][8];
     Rectangle[][] sqr = new Rectangle[8][8];
@@ -34,81 +36,93 @@ public class Play extends Application{
 
                     //Inserting Pawns
                     if(i==1 ||i==6){
-                        Pawn pawn=null;
+                        //Pawn pawn=null;
                         if(i==1){
-                            pawn = new Pawn("black");
+                            board[i][j] = new Pawn("black");
+                            board[i][j].color = "black";
+                            
                         }
                         if(i==6){   
-                            pawn = new Pawn("white");
+                            board[i][j] = new Pawn("white");
+                            board[i][j].color = "white";
+
                         }
-                        board[i][j] = pawn;
-                        
-                        
+                        //board[i][j] = pawn;
                     }
     
                     //Inserting Rooks
                     else if((i==0&&(j==0||j==7))||(i==7&&(j==0||j==7))){
-                        Rook rook=null;
+                        //Rook rook=null;
                         if(i==0){
-                            rook = new Rook("black");
+                            board[i][j] = new Rook("black");
+                            board[i][j].color = "black";
                         }
                         else if(i==7){
-                            rook = new Rook("white");
+                            board[i][j] = new Rook("white");
+                            board[i][j].color = "white";
                         }
-                        board[i][j] = rook;
+                       // board[i][j] = rook;
                     }
                     
                     //Inserting Bishops
                     else if((i==0&&(j==2||j==5))||(i==7&&(j==2||j==5))){
-                        Bishop bishop=null;
+                        //Bishop bishop=null;
                         if(i==0){
-                            bishop = new Bishop("black");
+                            board[i][j] = new Bishop("black");
+                            board[i][j].color = "black";
                         }
                         else if(i==7){
-                            bishop = new Bishop("white");
+                            board[i][j] = new Bishop("white");
+                            board[i][j].color = "white";
                         }
                                             
-                        board[i][j] = bishop;
+                        //board[i][j] = bishop;
                         
                     }
 
                     //Inserting Knight
                     else if((i==0&&(j==1||j==6))||(i==7&&(j==1||j==6))){
-                        Knight knight=null;
+                       // Knight knight=null;
                         if(i==0){
-                            knight = new Knight( "black");
+                            board[i][j] = new Knight("black");
+                            board[i][j].color = "black";
                             
                            
                         }
                         else if(i==7){
-                            knight = new Knight( "white");
+                            board[i][j] = new Knight("white");
+                            board[i][j].color = "white";
                         }
-                        board[i][j] = knight;
+                       // board[i][j] = knight;
                     }
 
                     //Inserting King
                     else if((i==0&&j==4)||(i==7&&j==4)){
-                        King king=null;
+                        //King king=null;
                         if(i==0){
-                            king = new King("black");
+                            board[i][j] = new King("black");
+                            board[i][j].color = "black";
                             
                         }
                         else if(i==7){
-                            king = new King("white");
+                            board[i][j] = new King("white");
+                            board[i][j].color = "white";
                         }
-                        board[i][j] = king;
+                        //board[i][j] = king;
                     }
 
                     //Inserting Queen
                     else if((i==0&&j==3)||(i==7&&j==3)){
-                        Queen queen=null;
+                        //Queen queen=null;
                         if(i==0){
-                            queen = new Queen("black");
+                            board[i][j] = new Queen("black");
+                            board[i][j].color = "black";
                         }
                         else if(i==7){
-                            queen = new Queen("white");
+                            board[i][j] = new Queen("white");
+                            board[i][j].color = "white";
                         }
-                        board[i][j] = queen;
+                        //board[i][j] = queen;
                     }
 
                     //Inserting Blank spaces
@@ -128,7 +142,7 @@ public class Play extends Application{
         //board[2][2] = temp;
         
         fillGrid();
-
+       
         gridPane.setOnMouseClicked(event -> {
             System.out.println("selected");
              Node clickedNode = event.getPickResult().getIntersectedNode();
@@ -140,21 +154,40 @@ public class Play extends Application{
                 Integer column = GridPane.getColumnIndex(clickedNode);
                 p1 = row;
                 p2 = column;
-                if(board[p1][p2].isMarked){
-                     System.out.println(board[p1][p2]);
-                    int a=p1,b=p2;
-                      move(a,b);
-                      gridPane.getChildren().clear();
-                      display();
-                }
-                else{
+                System.out.println(action);
+                //if(action ){
+                    if(board[p1][p2].isMarked && action){
+                        System.out.println(board[p1][p2]);
+                        int a=p1,b=p2;
+                        move(a,b);
+                        display();
+                        movNo++;
+                        action = false;
+                        //clean();
+
+                    }
+                    /*else{
+                        kill(p1,p2);
+                        display();
+                    }*/
+                    
+                    
+                //
+                
+                else if ((movNo%2==1 && board[p1][p2].color=="white") 
+                    || (movNo%2==0 && board[p1][p2].color=="black")){
+                        System.out.println(board[p1][p2].color+" "+movNo);
+                    System.out.println(board[p1][p2].color);
                     clean();
                     System.out.println(board[p1][p2]);
                     board[p1][p2].possibleMoves(board,p1,p2);
                     pre_p1 = p1;
                     pre_p2 = p2;
-               }
-                
+                    action = true;
+                }
+                else{
+                    clean();
+                }
             }
         });
 
@@ -167,6 +200,7 @@ public class Play extends Application{
         stage.show();
     }
     void display(){
+        gridPane.getChildren().clear();
         for(int i=0;i<8;i++){
             for(int j=0;j<8;j++){
                 board[i][j].isMarked = false;
@@ -201,7 +235,11 @@ public class Play extends Application{
         }
         //board[2][4].getCircle().setOpacity(1);
     }
-
+    void kill(int a,int b){
+        board[a][b] = board[pre_p1][pre_p2];
+        board[pre_p1][pre_p2] = new Marked();
+        //movNo++;
+    }
     public void clean(){
         for(int i=0;i<8;i++){
            for(int j=0;j<8;j++){
@@ -216,6 +254,7 @@ public class Play extends Application{
         Board temp = board[a][b];
         board[a][b] = board[pre_p1][pre_p2];
         board[pre_p1][pre_p2] = temp;
+        //movNo++;
         
     }
 
