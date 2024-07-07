@@ -32,6 +32,9 @@ public class King extends Pieces{
 						board[i][j].getCircle().setOpacity(1.0);
 						board[i][j].isMarked = true;
 					}
+					else if(board[i][j].color!=null && board[i][j].color!=color){
+						board[i][j].markedKill = true;
+					}
 				}
 			}
 		}

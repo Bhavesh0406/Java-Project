@@ -32,6 +32,10 @@ public class Queen extends Pieces{
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
 				}
+				else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
+				}
 				else{
 					break;
 				}
@@ -50,6 +54,10 @@ public class Queen extends Pieces{
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
 				}
+				else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
+				}
 				else{
 					break;
 				}
@@ -67,6 +75,10 @@ public class Queen extends Pieces{
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
 				}
+				else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
+				}
 				else{
 					break;
 				}
@@ -83,6 +95,9 @@ public class Queen extends Pieces{
 				if(board[a][b].isBlank){
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
+				}else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
 				}
 				else{
 					break;
@@ -100,6 +115,9 @@ public class Queen extends Pieces{
 				if(board[a][b].isBlank){
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
+				}else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
 				}
 				else{
 					break;
@@ -117,6 +135,9 @@ public class Queen extends Pieces{
 				if(board[a][b].isBlank){
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
+				}else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
 				}
 				else{
 					break;
@@ -135,6 +156,9 @@ public class Queen extends Pieces{
 				if(board[a][b].isBlank){
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
+				}else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
 				}
 				else{
 					break;
@@ -151,6 +175,9 @@ public class Queen extends Pieces{
 				if(board[a][b].isBlank){
 					board[a][b].getCircle().setOpacity(1);
 					board[a][b].isMarked = true;
+				}else if(board[a][b].color!=color){
+					board[a][b].markedKill = true;
+					break;
 				}
 				else{
 					break;

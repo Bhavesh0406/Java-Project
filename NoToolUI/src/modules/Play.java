@@ -276,7 +276,9 @@ public class Play extends Application {
         board[a][b].markedKill = true;
         board[pre_p1][pre_p2] = temp;
         
-        //board[pre_p1][pre_p2] = 
+        //Below line makes sure that the previous location of attacking piece to be blank
+        board[pre_p1][pre_p2].isBlank = true;
+    
         // movNo++;
     }
 
