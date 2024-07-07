@@ -45,15 +45,23 @@ public class Bishop extends Pieces{
 				if(board[nW1-1][nW2-1].isBlank){
 					board[nW1-1][nW2-1].getCircle().setOpacity(1);
 					board[nW1-1][nW2-1].isMarked = true;
-					//System.out.println("North-West");
+					System.out.println("North-West");
 					nW1--;
 					nW2--;
+					
 				}
-				else{
+				else if(board[nW1-1][nW2-1].color!=color){
+					
+					board[nW1-1][nW2-1].markedKill = true;
 					northWest = false;
-				}	
+				}
+			 	else{
+					
+					northWest = false;
+				}
 			}
 			else{
+				System.out.println("Infinite");
 				northWest = false;
 			}
 		}
@@ -64,15 +72,22 @@ public class Bishop extends Pieces{
 				if(board[nE1-1][nE2+1].isBlank){
 					board[nE1-1][nE2+1].getCircle().setOpacity(1);
 					board[nE1-1][nE2+1].isMarked = true;
-					//System.out.println("North-East");
+					
 					nE1--;
 					nE2++;
 				}
-				else{
+				else if(board[nE1-1][nE2+1].color!=color){
+					
+					board[nE1-1][nE2+1].markedKill = true;
+					northEast = false;
+				}
+			 	else{
+					
 					northEast = false;
 				}	
 			}
 			else{
+				System.out.println("Infinite");
 				northEast = false;
 			}
 		}
@@ -83,34 +98,48 @@ public class Bishop extends Pieces{
 				if(board[sW1+1][sW2-1].isBlank){
 					board[sW1+1][sW2-1].getCircle().setOpacity(1);
 					board[sW1+1][sW2-1].isMarked = true;
-					//System.out.println("South-West");
+				
 					sW1++;
 					sW2--;
 				}
+				else if(board[sW1+1][sW2-1].color!=color){
+					
+					board[sW1+1][sW2-1].markedKill = true;
+					southWest = false;
+				}
 				else{
 					southWest = false;
-				}	
+				}
 			}
 			else{
+				System.out.println("Infinite");
 				southWest = false;
 			}
 		}
 
 		//southEast
 		while(southEast){
+			System.out.println("South-East");
 			if(sE1+1<8 && sE2+1<8){
+				System.out.println(sE1+" "+sE2);
 				if(board[sE1+1][sE2+1].isBlank){
 					board[sE1+1][sE2+1].getCircle().setOpacity(1);
 					board[sE1+1][sE2+1].isMarked = true;
-					//System.out.println("South-East");
+					
 					sE1++;
 					sE2++;
+				}
+				else if(board[sE1+1][sE2+1].color!=color){
+					
+					board[sE1+1][sE2+1].markedKill = true;
+					southEast = false;
 				}
 				else{
 					southEast = false;
 				}	
 			}
 			else{
+				
 				southEast = false;
 			}
 		}	
