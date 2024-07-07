@@ -45,15 +45,23 @@ public class Bishop extends Pieces{
 				if(board[nW1-1][nW2-1].isBlank){
 					board[nW1-1][nW2-1].getCircle().setOpacity(1);
 					board[nW1-1][nW2-1].isMarked = true;
-					//System.out.println("North-West");
+					System.out.println("North-West");
 					nW1--;
 					nW2--;
+					
 				}
-				else{
+				else if(board[nW1-1][nW2-1].color!=color){
+					System.out.println(nW1-1+" "+(nW2-1));
+					board[nW1-1][nW2-1].markedKill = true;
 					northWest = false;
-				}	
+				}
+			 	else{
+					//System.out.println("Infinite");
+					northWest = false;
+				}
 			}
 			else{
+				System.out.println("Infinite");
 				northWest = false;
 			}
 		}
@@ -68,11 +76,18 @@ public class Bishop extends Pieces{
 					nE1--;
 					nE2++;
 				}
-				else{
+				else if(board[nE1-1][nE2+1].color!=color){
+					System.out.println(nW1-1+" "+(nW2-1));
+					board[nE1-1][nE2+1].markedKill = true;
+					northEast = false;
+				}
+			 	else{
+					
 					northEast = false;
 				}	
 			}
 			else{
+				System.out.println("Infinite");
 				northEast = false;
 			}
 		}
@@ -87,7 +102,9 @@ public class Bishop extends Pieces{
 					sW1++;
 					sW2--;
 				}
-				else{
+				else if(board[sW1+1][sW2-1].color!=color){
+					System.out.println(nW1-1+" "+(nW2-1));
+					board[sW1+1][sW2-1].markedKill = true;
 					southWest = false;
 				}	
 			}
@@ -106,7 +123,9 @@ public class Bishop extends Pieces{
 					sE1++;
 					sE2++;
 				}
-				else{
+				else if(board[sE1+1][sE2+1].color!=color){
+					
+					board[sE1+1][sE2+1].markedKill = true;
 					southEast = false;
 				}	
 			}

@@ -8,21 +8,19 @@ public class Marked extends Pieces {
     
     //ImageView imageView = new ImageView(new Image("assets/images/Untitled.png"));
     Circle circle = new Circle();
+   // Circle marked = new Circle();
+
     public Circle getCircle(){
         
         circle.setRadius(10);
 		circle.setFill(Color.TEAL);
         circle.setOpacity(opVal);
+        //circle.setStroke(Color.RED);
         
         return circle;
         
     }
-    void mark(boolean val){ 
-        if(val){
-           opVal = 1.0;
-        }
-        circle.setOpacity(opVal);
-    }
+   
     
 }
     

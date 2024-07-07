@@ -13,8 +13,11 @@ public class Board {
    double opVal = 0.0;
    boolean isMarked = false;
    Circle circle = new Circle();
+  
    boolean isBlank;
+   boolean markedKill = false;
    ImageView imageView =new ImageView(new Image("assets/images/b_king.png"));
+   Play play = new Play();
    public ImageView getImageView(){
       return null;
    }
@@ -28,9 +31,15 @@ public class Board {
       rectangle.setFill(Color.TRANSPARENT);
       return rectangle;
    }
-   void mark(boolean val){
+  /*  void markKill(Board[][] board,int a,int b){
+    
+      System.out.println("Inside markKill"+a+b);
       
-   }
+      board[a][b].markedKill = true;
+      play.highlight();
+        
+   }*/
+   
    void possibleMoves(Board[][] board,int p1,int p2){
 
    }
