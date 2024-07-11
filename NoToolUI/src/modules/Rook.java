@@ -8,7 +8,7 @@ public class Rook extends Pieces{
 	private static final String BLACK = "assets/images/b_rook.png";
 	private static final String WHITE = "assets/images/w_rook.png";
 	String color;	//black or white
-	String name;
+	String name = "Rook";
 	
 	public Rook(String color){
 		this.color = color;
@@ -34,7 +34,7 @@ public class Rook extends Pieces{
 		while(i<8){
 			//east
 			if(east<8 && board[p1][east].isBlank){
-				board[p1][east].getCircle().setOpacity(1);
+			//	board[p1][east].getCircle().setOpacity(1);
 				board[p1][east].isMarked = true;
 				east++;
 			}else if(east<8 && board[p1][east].color!=color){
@@ -42,7 +42,7 @@ public class Rook extends Pieces{
 			}
 			//west
 			if(west>=0 && board[p1][west].isBlank){
-				board[p1][west].getCircle().setOpacity(1);
+			//	board[p1][west].getCircle().setOpacity(1);
 				board[p1][west].isMarked = true;
 				west--;
 			}else if(west>=0 && board[p1][west].color!=color){
@@ -50,7 +50,7 @@ public class Rook extends Pieces{
 			}
 			//north
 			if(north>=0 && board[north][p2].isBlank){
-				board[north][p2].getCircle().setOpacity(1);
+			//	board[north][p2].getCircle().setOpacity(1);
 				board[north][p2].isMarked = true;
 				north--;
 			}else if(north>=0 && board[north][p2].color!=color){
@@ -58,7 +58,7 @@ public class Rook extends Pieces{
 			}
 			//south
 			if(south<8 && board[south][p2].isBlank){
-				board[south][p2].getCircle().setOpacity(1);
+			//	board[south][p2].getCircle().setOpacity(1);
 				board[south][p2].isMarked = true;
 				south++;
 			}else if(south<8 && board[south][p2].color!=color){

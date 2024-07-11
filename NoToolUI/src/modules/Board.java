@@ -8,7 +8,11 @@ import javafx.scene.image.Image;
 
 
 public class Board {
+   char id;
+   String name;
    String color;
+   boolean trailBox = false;
+   boolean invalid = false;
    boolean firstMove = true;
    double opVal = 0.0;
    boolean isMarked = false;
