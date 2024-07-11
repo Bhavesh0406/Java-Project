@@ -8,7 +8,7 @@ public class Queen extends Pieces{
 	private static final String BLACK = "assets/images/b_queen.png";
 	private static final String WHITE = "assets/images/w_queen.png";
 	String color;	//black or white
-	String name;
+	String name = "Queen";
 	
 	public Queen(String color){
 		this.color = color;
@@ -29,7 +29,7 @@ public class Queen extends Pieces{
 			int b = p2-1;
 			while(a>=0 && b>=0){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}
 				else if(board[a][b].color!=color){
@@ -51,7 +51,7 @@ public class Queen extends Pieces{
 			int b = p2;
 			while(a>=0){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}
 				else if(board[a][b].color!=color){
@@ -72,7 +72,7 @@ public class Queen extends Pieces{
 			int b = p2+1;
 			while(a>=0 && b<8){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}
 				else if(board[a][b].color!=color){
@@ -93,7 +93,7 @@ public class Queen extends Pieces{
 			int b = p2-1;
 			while(b>=0){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}else if(board[a][b].color!=color){
 					board[a][b].markedKill = true;
@@ -113,7 +113,7 @@ public class Queen extends Pieces{
 			int b = p2+1;
 			while(b<8){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}else if(board[a][b].color!=color){
 					board[a][b].markedKill = true;
@@ -133,7 +133,7 @@ public class Queen extends Pieces{
 			int b = p2-1;
 			while(a<8 && b>=0){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}else if(board[a][b].color!=color){
 					board[a][b].markedKill = true;
@@ -154,7 +154,7 @@ public class Queen extends Pieces{
 			int b = p2;
 			while(a<8){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}else if(board[a][b].color!=color){
 					board[a][b].markedKill = true;
@@ -173,7 +173,7 @@ public class Queen extends Pieces{
 			int b = p2+1;
 			while(a<8 && b<8){
 				if(board[a][b].isBlank){
-					board[a][b].getCircle().setOpacity(1);
+				
 					board[a][b].isMarked = true;
 				}else if(board[a][b].color!=color){
 					board[a][b].markedKill = true;

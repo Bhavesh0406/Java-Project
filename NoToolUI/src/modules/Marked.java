@@ -4,11 +4,11 @@ import javafx.scene.paint.Color;
 import javafx.scene.shape.Circle;
 
 public class Marked extends Pieces {
-    String color = "blank";
+    String color;
+    String name = "Blank";
     
-    //ImageView imageView = new ImageView(new Image("assets/images/Untitled.png"));
     Circle circle = new Circle();
-   // Circle marked = new Circle();
+  
 
     public Circle getCircle(){
         

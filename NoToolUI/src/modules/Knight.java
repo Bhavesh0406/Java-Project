@@ -8,7 +8,7 @@ public class Knight extends Pieces{
 	private static final String BLACK = "assets/images/b_knight.png";
 	private static final String WHITE = "assets/images/w_knight.png";
 	String color;	//black or white
-	String name;
+	String name = "Knight";
 	
 	public Knight(String color){
 		this.color = color;
@@ -28,7 +28,7 @@ public class Knight extends Pieces{
 		System.out.println("inside Kinght Possible moves");
 		if((a-2)>=0){
 			if(b-1>=0 && board[a-2][b-1].isBlank){
-				board[a-2][b-1].getCircle().setOpacity(1.0);
+			
 				board[a-2][b-1].isMarked = true;
 			}
 			//Condition for possible kill
@@ -37,7 +37,7 @@ public class Knight extends Pieces{
 			}
 
 			if(b+1<8 && board[a-2][b+1].isBlank){
-				board[a-2][b+1].getCircle().setOpacity(1.0);
+			
 				board[a-2][b+1].isMarked = true;
 			}
 			//Condition for possible kill
@@ -49,7 +49,7 @@ public class Knight extends Pieces{
 		if((b-2)>=0){
 			if(a-1>=0 && board[a-1][b-2].isBlank){
 				
-				board[a-1][b-2].getCircle().setOpacity(1.0);
+			
 				board[a-1][b-2].isMarked = true;
 			}
 			//Condition for possible kill
@@ -59,7 +59,7 @@ public class Knight extends Pieces{
 
 			if(a+1<8 && board[a+1][b-2].isBlank){
 				
-				board[a+1][b-2].getCircle().setOpacity(1.0);
+			
 				board[a+1][b-2].isMarked = true;
 
 			}
@@ -72,7 +72,7 @@ public class Knight extends Pieces{
 		if((b+2)<8){
 			if(a-1>=0 && board[a-1][b+2].isBlank){
 				
-				board[a-1][b+2].getCircle().setOpacity(1.0);
+			
 				board[a-1][b+2].isMarked = true;
 			}
 			//Condition for possible kill
@@ -81,7 +81,7 @@ public class Knight extends Pieces{
 			}
 			if(a+1<8 && board[a+1][b+2].isBlank){
 				
-				board[a+1][b+2].getCircle().setOpacity(1.0);
+			
 				board[a+1][b+2].isMarked = true;
 			}
 			//Condition for possible kill
@@ -93,7 +93,7 @@ public class Knight extends Pieces{
 		if((a+2)<8){
 			if(b-1>=0 && board[a+2][b-1].isBlank){
 				
-				board[a+2][b-1].getCircle().setOpacity(1.0);
+			
 				board[a+2][b-1].isMarked = true;
 			}
 			else if(b-1>=0 && board[a+2][b-1].color != color){
@@ -101,7 +101,7 @@ public class Knight extends Pieces{
 			}
 			if(b+1<8 && board[a+2][b+1].isBlank){
 				
-				board[a+2][b+1].getCircle().setOpacity(1.0);
+			
 				board[a+2][b+1].isMarked = true;
 			}
 			else if(b+1<8 && board[a+2][b+1].color!=color){

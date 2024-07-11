@@ -395,7 +395,6 @@ class Queen extends Pieces{
 				a--;
 				b--;
 			}
-
 		}
 
 		//North

@@ -9,7 +9,7 @@ public class King extends Pieces{
 	private static final String BLACK_KING = "assets/images/b_king.png";
 	private static final String WHITE_KING = "assets/images/w_king.png";
 	String color;	//black or white
-	String name;
+	//String name = "King";
 	
 	public King(String color){
 		this.color = color;
@@ -29,7 +29,7 @@ public class King extends Pieces{
 			for(int j=p2-1;j<=p2+1;j++){
 				if(j<8 && j>=0){
 					if(board[i][j].isBlank){
-						board[i][j].getCircle().setOpacity(1.0);
+						
 						board[i][j].isMarked = true;
 					}
 					else if(board[i][j].color!=null && board[i][j].color!=color){

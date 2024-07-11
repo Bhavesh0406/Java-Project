@@ -8,7 +8,7 @@ public class Bishop extends Pieces{
 	private static final String BLACK_BISHOP = "assets/images/b_bishop.png";
 	private static final String WHITE_BISHOP = "assets/images/w_bishop.png";
 	String color;	//black or white
-	String name;
+	String name = "Bishop";
 	
 	public Bishop(String color){
 		this.color = color;
@@ -43,7 +43,7 @@ public class Bishop extends Pieces{
 		while(northWest){
 			if(nW1-1>=0 && nW2-1>=0){
 				if(board[nW1-1][nW2-1].isBlank){
-					board[nW1-1][nW2-1].getCircle().setOpacity(1);
+					
 					board[nW1-1][nW2-1].isMarked = true;
 					System.out.println("North-West");
 					nW1--;
@@ -70,7 +70,7 @@ public class Bishop extends Pieces{
 		while(northEast){
 			if(nE1-1>=0 && nE2+1<8){
 				if(board[nE1-1][nE2+1].isBlank){
-					board[nE1-1][nE2+1].getCircle().setOpacity(1);
+					
 					board[nE1-1][nE2+1].isMarked = true;
 					
 					nE1--;
@@ -96,7 +96,7 @@ public class Bishop extends Pieces{
 		while(southWest){
 			if(sW1+1<8 && sW2-1>=0){
 				if(board[sW1+1][sW2-1].isBlank){
-					board[sW1+1][sW2-1].getCircle().setOpacity(1);
+					
 					board[sW1+1][sW2-1].isMarked = true;
 				
 					sW1++;
@@ -123,7 +123,7 @@ public class Bishop extends Pieces{
 			if(sE1+1<8 && sE2+1<8){
 				System.out.println(sE1+" "+sE2);
 				if(board[sE1+1][sE2+1].isBlank){
-					board[sE1+1][sE2+1].getCircle().setOpacity(1);
+					
 					board[sE1+1][sE2+1].isMarked = true;
 					
 					sE1++;
