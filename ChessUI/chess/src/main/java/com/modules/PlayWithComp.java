@@ -20,6 +20,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class PlayWithComp  {
@@ -34,8 +35,9 @@ public class PlayWithComp  {
     Board[][] board = new Board[8][8];
     Rectangle[][] sqr = new Rectangle[8][8];
     GridPane gridPane = new GridPane();
-    //
+    
     Stage primaryStage;
+    
     Scene  playwithComputerScene;
 
     public void setUserPage1(Stage primaryStage ){
@@ -51,13 +53,15 @@ public class PlayWithComp  {
   
 
     
-    public VBox createPlayWithCompScene (Runnable backHandler) {
+    public HBox createPlayWithCompScene (Runnable backHandler) {
         StockfishEngine stockFish = new StockfishEngine();
        // stage.setTitle("Chess Board");
        // stage.setHeight(790);
        // stage.setWidth(761);
         //stage.setResizable(true);
-
+        primaryStage.setHeight(900);
+        primaryStage.setWidth(1440);
+        //primaryStage.setResizable(false);
         assemble();
         // Board temp = board[1][2];
         // board[1][2] = board[2][2];
@@ -87,7 +91,7 @@ public class PlayWithComp  {
                     display();
                     clean();
                     
-                    movNo++;
+                    movNo+=2;
 
                     action = false;
                 } else if (board[p1][p2].isMarked && action) {
@@ -96,8 +100,9 @@ public class PlayWithComp  {
 
                         move(a, b);
                         stockFish.generateFEN(board);
-                        move();
                         
+                        move();
+                        movNo+=2;
                         System.out.println(movNo);
                         action = false;
                     }
@@ -110,7 +115,7 @@ public class PlayWithComp  {
                     clean();
                     System.out.println(board[p1][p2]);
                     board[p1][p2].possibleMoves(board, p1, p2);
-
+                    
                     markMoves();
                     highlight();
                     pre_p1 = p1;
@@ -122,25 +127,45 @@ public class PlayWithComp  {
             }
         });
         Button backButton = new Button("Back");
+        backButton.setStyle("-fx-background-color:Gold;-fx-border-color: black; -fx-border-width: 1px; -fx-border-radius: 5px; -fx-background-radius:5px");
+        
+        backButton.setFont(new Font(15));
+        backButton.setPrefHeight(35);
+        backButton.setPrefWidth(200);
+        backButton.setScaleX(1.5);
+        backButton.setScaleY(1.5);
         backButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event){
                 backHandler.run();
             }
         });
-        HBox header = new HBox(backButton);
+        Button exitButton = new Button("Exit");
+        exitButton.setFont(new Font(15));
+        exitButton.setPrefHeight(35);
+        exitButton.setPrefWidth(200);
+        exitButton.setStyle("-fx-background-color:Gold;-fx-border-color: black; -fx-border-width: 1px; -fx-border-radius: 5px; -fx-background-radius:5px");
+        exitButton.setScaleX(1.5);
+        exitButton.setScaleY(1.5);
+        exitButton.setOnAction(new EventHandler<ActionEvent>(){
 
-        VBox game = new VBox(gridPane);
-        // game.setLayoutX(700);
-        // game.setLayoutY(600);
-        VBox vb = new VBox(header,game);
-    
-        //Group group = new Group(gridPane);
-       // Scene scene = new Scene(group);
+            @Override
+            public void handle(ActionEvent event) {
+                System.exit(0);
+            }
+
+        });
+        VBox vbox = new VBox(30);
+        vbox.getChildren().addAll(backButton,exitButton);
+        vbox.setAlignment(Pos.CENTER);
+        HBox vb = new HBox(80);
+        gridPane.setAlignment(Pos.CENTER);
+        vb.getChildren().add(gridPane);
+        vb.getChildren().add(vbox);
+        
+        vb.setStyle("-fx-background-image:url('https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/PedroPinhata/phpH1xFPj.png');-fx-background-size : cover");
         return vb;
-       // stage.setScene(scene);
-
-        //stage.show();
+       
 
         // Music:
         /*
@@ -195,7 +220,7 @@ public class PlayWithComp  {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 sqr[i][j] = new Rectangle(95, 95);
-                sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.WHEAT) : (Color.CORAL));
+                sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.IVORY) : (Color.OLIVEDRAB));
                 StackPane stackPane = new StackPane();
                 stackPane.getChildren().add(sqr[i][j]);
 
@@ -215,17 +240,11 @@ public class PlayWithComp  {
     void kill(int a, int b) {
         board[a][b].getCircle().setOpacity(0);
         board[a][b].isMarked = false;
-
         Board temp = new Marked();
         board[a][b] = board[pre_p1][pre_p2];
         board[a][b].markedKill = true;
         board[pre_p1][pre_p2] = temp;
-
-        // Below line makes sure that the previous location of attacking piece to be
-        // blank
         board[pre_p1][pre_p2].isBlank = true;
-
-        // movNo++;
     }
 
     public void clean() {
@@ -240,14 +259,14 @@ public class PlayWithComp  {
                 if (board[i][j].markedKill) {
                     board[i][j].markedKill = false;
                     System.out.println("Inside clean");
-                    sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.WHEAT) : (Color.CORAL));
+                    sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.IVORY) : (Color.OLIVEDRAB));
                 }
             }
         }
     }
 
     public void move(int a, int b) {
-        movNo++;
+        
         board[pre_p1][pre_p2].firstMove = false;
         System.out.println("Swaping");
         board[a][b].getCircle().setOpacity(0);
@@ -270,16 +289,27 @@ public class PlayWithComp  {
         
         if(board[t1][t2].isBlank){
             temp = board[t1][t2];
+            board[t1][t2] = board[c1][c2];
+            board[c1][c2] = temp;
+            
+
         }
         else{
-            temp = new Marked();
+            kill(c1,c2,t1,t2);
         }
-        board[t1][t2] = board[c1][c2];
-        board[c1][c2] = temp;
-        movNo++;
+        
 
         
         display();
+    }
+    void kill(int a,int b,int c,int d){
+        board[c][d].getCircle().setOpacity(0);
+        board[c][d].isMarked = false;
+        Board temp = new Marked();
+        board[c][d] = board[a][b];
+        board[c][d].markedKill = true;
+        board[a][b] = temp;
+        board[a][b].isBlank = true;
     }
 
     /*

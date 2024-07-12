@@ -31,7 +31,9 @@ public class Pawn extends Pieces {
 					if (board[a][b].isBlank) {
 						board[a][b].isMarked = true;
 					}
-					
+					else{
+						break;
+					}
 				}
 			}
 		} else {
@@ -61,8 +63,8 @@ public class Pawn extends Pieces {
 	}
 
 	public ImageView getImageView() {
-		imageView.setScaleX(0.5);
-		imageView.setScaleY(0.5);
+		imageView.setScaleX(0.7);
+		imageView.setScaleY(0.7);
 		imageView.setFitWidth(70);
 		imageView.setFitHeight(70);
 		return imageView;

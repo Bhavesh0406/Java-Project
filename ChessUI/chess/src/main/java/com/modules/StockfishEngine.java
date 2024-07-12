@@ -39,7 +39,7 @@ public class StockfishEngine {
             writer.write("uci\n");
             writer.write("isready\n");
             writer.write("position fen " + fen + "\n");
-            writer.write("go movetime 1000\n");
+            writer.write("go movetime 10\n");
 
             writer.flush();
 

@@ -18,7 +18,7 @@ import javafx.stage.Stage;
 public class Choice extends Application{
 
     Stage primaryStage;
-    Scene choiceScene, passNPlayScene,playwithComputerScene;
+    Scene choiceScene, passNPlayScene,playwithComputerScene,aboutUsScene;
 
     private Scene getChoiceScene() {
         return choiceScene;
@@ -29,8 +29,9 @@ public class Choice extends Application{
         showAlert();
     }
     private void showAlert(){
-        Label msg = new Label("Welcome");
-        msg.setStyle("-fx-text-fill: black; -fx-underline: true;");
+        Label msg = new Label("");
+        msg.setPrefWidth(175);
+        //msg.setStyle(" -fx-background-color:gold; -fx-background-radius:5px");
        // msg.setStyle("-fx-underline: true");
         msg.setFont(new Font(55) );
         msg.setAlignment(Pos.TOP_CENTER);
@@ -38,6 +39,7 @@ public class Choice extends Application{
 
         Button withhumanButton = new Button("1 VS 1");
         withhumanButton.setFont(new Font(25));
+        withhumanButton.setStyle("-fx-background-color:Gold");
        // VBox vBox = new VBox(100,msg,logoutButton);
 
         withhumanButton.setOnAction(new EventHandler<ActionEvent>() {
@@ -51,6 +53,7 @@ public class Choice extends Application{
         });
         Button withcomputerButton = new Button("Computer");
         withcomputerButton.setFont(new Font(25));
+        withcomputerButton.setStyle("-fx-background-color:Gold");
        // VBox vBox = new VBox(100,msg,logoutButton);
 
         withcomputerButton.setOnAction(new EventHandler<ActionEvent>() {
@@ -62,13 +65,27 @@ public class Choice extends Application{
             }
             
         });
+        Button aboutUsButton = new Button("About Us");
+        aboutUsButton.setFont(new Font(25));
+        aboutUsButton.setStyle("-fx-background-color:Gold");
+       // VBox vBox = new VBox(100,msg,logoutButton);
 
-        HBox hb=new HBox(300,withhumanButton,withcomputerButton);
+        aboutUsButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+
+            public void handle(ActionEvent event){
+                initAboutUsScene();
+                
+            }
+            
+        });
+
+        HBox hb=new HBox(300,withhumanButton,withcomputerButton,aboutUsButton);
       hb.setAlignment(Pos.CENTER);
       
       VBox vb= new VBox(475,msg,hb); 
       vb.setAlignment(Pos.CENTER);
-      vb.setStyle("-fx-background-image:url('https://m.economictimes.com/thumb/msid-103321811,width-1600,height-900,resizemode-4,imgsize-101550/chess.jpg');-fx-background-size : cover");
+      vb.setStyle("-fx-background-image:url('https://m.economictimes.com/thumb/msid-103321811,width-1440,height-900,resizemode-4,imgsize-101550/chess.jpg');-fx-background-size : cover");
 
 
       choiceScene = new Scene(vb,1500,950);
@@ -85,8 +102,11 @@ public class Choice extends Application{
         loginController.getChoicePage(primaryStage); 
         primaryStage.setScene(loginController.getChoiceScene());
 
-        primaryStage.setTitle("START GAME "); 
+        primaryStage.setTitle("CHESS GAME"); 
         //primaryStage.getIcons().add(new Image("images/c2w.png")); 
+         primaryStage.setHeight(1050);
+         primaryStage.setWidth(1680);
+        primaryStage.setFullScreen(true);
 
         primaryStage.show(); 
     }
@@ -95,10 +115,11 @@ public class Choice extends Application{
         PassNPlay c2w_pi_userPage = new PassNPlay(); 
         c2w_pi_userPage.setUserPage(primaryStage);
         
-        passNPlayScene = new Scene(c2w_pi_userPage.createPassNPlayScene(this::handleBack), 1800,950); 
+        passNPlayScene = new Scene(c2w_pi_userPage.createPassNPlayScene(this::handleBack), 1680,1050); 
         
         c2w_pi_userPage.setUserPageScene(passNPlayScene);
         primaryStage.setScene(passNPlayScene);
+        primaryStage.setFullScreen(true);
         primaryStage.show();
     }
 
@@ -106,15 +127,27 @@ public class Choice extends Application{
         PlayWithComp chess_computer= new PlayWithComp(); 
         chess_computer.setUserPage1(primaryStage);
         
-        playwithComputerScene= new Scene(chess_computer.createPlayWithCompScene(this::handleBack), 1800,950); 
+        playwithComputerScene= new Scene(chess_computer.createPlayWithCompScene(this::handleBack), 1680,1050); 
         
         chess_computer.setUserPage1Scene(playwithComputerScene);
         primaryStage.setScene(playwithComputerScene);
         primaryStage.show();
     }
+    private void initAboutUsScene() {
+        AboutUs chess_aboutus= new AboutUs(); 
+        chess_aboutus.setUserPage2(primaryStage);
+        
+        aboutUsScene= new Scene(chess_aboutus.createAboutUsScene(this::handleBack), 1680,1050); 
+        
+        chess_aboutus.setUserPage2Scene(aboutUsScene);
+        primaryStage.setScene(aboutUsScene);
+        primaryStage.setFullScreen(true);
+        primaryStage.show();
+    }
     private void handleBack() {
-        primaryStage.setMaximized(true);
+        primaryStage.setFullScreen(true);
         primaryStage.setScene(choiceScene); 
+        
     }
     
 }

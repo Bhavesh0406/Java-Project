@@ -189,8 +189,8 @@ public class Queen extends Pieces{
 		
     }
     public ImageView getImageView(){
-		imageView.setScaleX(0.5);
-		imageView.setScaleY(0.5);
+		imageView.setScaleX(0.7);
+		imageView.setScaleY(0.7);
 		imageView.setFitWidth(95);
 		imageView.setFitHeight(95);
         return imageView;

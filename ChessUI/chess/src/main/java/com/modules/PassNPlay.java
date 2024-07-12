@@ -20,6 +20,7 @@ import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
+import javafx.scene.text.Font;
 import javafx.stage.Stage;
 
 public class PassNPlay {
@@ -48,7 +49,7 @@ public class PassNPlay {
 
     
   
-    public VBox createPassNPlayScene(Runnable bacKHandler) {
+    public HBox createPassNPlayScene(Runnable bacKHandler) {
 
         // stage.setTitle("Chess Board");
         // stage.setHeight(790);
@@ -124,29 +125,55 @@ public class PassNPlay {
             }
         });
         Button backButton = new Button("Back");
+        backButton.setStyle("-fx-background-color:Gold;-fx-border-color: black; -fx-border-width: 1px; -fx-border-radius: 5px;-fx-background-radius:5px");
+        
+        backButton.setFont(new Font(15));
+        backButton.setPrefHeight(35);
+        backButton.setPrefWidth(200);
+       // backButton.s
+        backButton.setScaleX(1.5);
+        backButton.setScaleY(1.5);
         backButton.setOnAction(new EventHandler<ActionEvent>() {
             @Override
             public void handle(ActionEvent event){
                 bacKHandler.run();
             }
         });
+        Button exitButton = new Button("Exit");
+        exitButton.setFont(new Font(15));
+        exitButton.setPrefHeight(35);
+        exitButton.setPrefWidth(200);
+        exitButton.setStyle("-fx-background-color:Gold;-fx-border-color: black; -fx-border-width: 1px; -fx-border-radius: 5px; -fx-background-radius:5px");
+        exitButton.setScaleX(1.5);
+        exitButton.setScaleY(1.5);
+        exitButton.setOnAction(new EventHandler<ActionEvent>(){
 
-        HBox header = new HBox(backButton);
+            @Override
+            public void handle(ActionEvent event) {
+                System.exit(0);
+            }
 
-        VBox game = new VBox(gridPane);
-        //game.setAlignment(Pos.CENTER);
-        VBox vb = new VBox(header,game);
-        //vb.setAlignment(Pos.CENTER_RIGHT);
-        //Group group = new Group(gridPane);
-       // Scene scene = new Scene(group);
+        });
+        
+        VBox vbox = new VBox(30);
+        vbox.getChildren().add(backButton);
+        vbox.getChildren().add(exitButton);
+        
+        vbox.setAlignment(Pos.CENTER);
+       //vbox.setLayoutX(900);
+      //  vbox.setLayoutY(420);
+        HBox vb = new HBox(80);
+        
+        gridPane.setAlignment(Pos.CENTER);
+        //vb.setLayoutX(30);
+        vb.getChildren().add(gridPane);
+        vb.getChildren().add(vbox);
+        
+        
+        vb.setStyle("-fx-background-image:url('https://images.chesscomfiles.com/uploads/v1/images_users/tiny_mce/PedroPinhata/phpH1xFPj.png');-fx-background-size : cover");
+        
         return vb;
-        // Group group = new Group(gridPane);
-        // //Scene scene = new Scene(group);
-        // return group;
-
-        // stage.setScene(scene);
-
-        // stage.show();
+        
 
         // Music:
         /*
@@ -308,7 +335,7 @@ public class PassNPlay {
         for (int i = 0; i < 8; i++) {
             for (int j = 0; j < 8; j++) {
                 sqr[i][j] = new Rectangle(95, 95);
-                sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.WHEAT) : (Color.CORAL));
+                sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.IVORY) : (Color.OLIVEDRAB));
                 StackPane stackPane = new StackPane();
                 stackPane.getChildren().add(sqr[i][j]);
 
@@ -353,7 +380,7 @@ public class PassNPlay {
                 if (board[i][j].markedKill) {
                     board[i][j].markedKill = false;
                     System.out.println("Inside clean");
-                    sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.WHEAT) : (Color.CORAL));
+                    sqr[i][j].setFill(((i + j) % 2 == 0) ? (Color.IVORY) : (Color.OLIVEDRAB));
                 }
             }
         }
@@ -618,18 +645,6 @@ public class PassNPlay {
 
     }
 
-    /*
-     * void resolveCheck(){
-     * if(p1>bKing1){
-     * for(int a=bKing1+1;a<p1; ){
-     * inDe();
-     * }
-     * }
-     * else{
-     * for(int a=bKing)
-     * }
-     * }
-     */
     void inDe() {
 
     }
