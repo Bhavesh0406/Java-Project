@@ -1,6 +1,9 @@
 package com.modules;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.geometry.Pos;
 
 import java.io.File;
 
@@ -10,13 +13,16 @@ import javax.sound.midi.Sequencer;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
-public class PassNPlay extends Application {
+public class PassNPlay {
     int bKing1 = 0, bKing2 = 0, wKing1 = 0, wKing2 = 0;
     boolean check = false;
     int pre_p1, pre_p2;
@@ -28,13 +34,26 @@ public class PassNPlay extends Application {
     Rectangle[][] sqr = new Rectangle[8][8];
     GridPane gridPane = new GridPane();
 
-    @Override
-    public void start(Stage stage) {
+    Stage primaryStage;
+    Scene passNPlayScene;
 
-        stage.setTitle("Chess Board");
-        stage.setHeight(790);
-        stage.setWidth(761);
-        stage.setResizable(true);
+    public void setUserPage(Stage primaryStage){
+        this.primaryStage = primaryStage;
+    }
+        // Method to set the user page scene
+    public void setUserPageScene(Scene scene){
+        this.passNPlayScene = scene;
+    }
+
+
+    
+  
+    public VBox createPassNPlayScene(Runnable bacKHandler) {
+
+        // stage.setTitle("Chess Board");
+        // stage.setHeight(790);
+        // stage.setWidth(761);
+        // stage.setResizable(true);
 
         assemble();
         // Board temp = board[1][2];
@@ -104,13 +123,30 @@ public class PassNPlay extends Application {
                 }
             }
         });
+        Button backButton = new Button("Back");
+        backButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event){
+                bacKHandler.run();
+            }
+        });
 
-        Group group = new Group(gridPane);
-        Scene scene = new Scene(group);
+        HBox header = new HBox(backButton);
 
-        stage.setScene(scene);
+        VBox game = new VBox(gridPane);
+        //game.setAlignment(Pos.CENTER);
+        VBox vb = new VBox(header,game);
+        //vb.setAlignment(Pos.CENTER_RIGHT);
+        //Group group = new Group(gridPane);
+       // Scene scene = new Scene(group);
+        return vb;
+        // Group group = new Group(gridPane);
+        // //Scene scene = new Scene(group);
+        // return group;
 
-        stage.show();
+        // stage.setScene(scene);
+
+        // stage.show();
 
         // Music:
         /*

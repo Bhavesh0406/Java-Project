@@ -1,6 +1,9 @@
 package com.modules;
 
 import javafx.application.Application;
+import javafx.event.ActionEvent;
+import javafx.event.EventHandler;
+import javafx.geometry.Pos;
 
 import java.io.File;
 
@@ -10,13 +13,16 @@ import javax.sound.midi.Sequencer;
 import javafx.scene.Group;
 import javafx.scene.Node;
 import javafx.scene.Scene;
+import javafx.scene.control.Button;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.HBox;
 import javafx.scene.layout.StackPane;
+import javafx.scene.layout.VBox;
 import javafx.scene.paint.Color;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 
-public class PlayWithComp extends Application {
+public class PlayWithComp  {
     int bKing1 = 0, bKing2 = 0, wKing1 = 0, wKing2 = 0;
     static int c1, c2, t1, t2;
     boolean check = false;
@@ -29,14 +35,28 @@ public class PlayWithComp extends Application {
     Rectangle[][] sqr = new Rectangle[8][8];
     GridPane gridPane = new GridPane();
     //
+    Stage primaryStage;
+    Scene  playwithComputerScene;
 
-    @Override
-    public void start(Stage stage) {
+    public void setUserPage1(Stage primaryStage ){
+
+        this.primaryStage = primaryStage;
+    }
+    public void setUserPage1Scene(Scene scene ){
+
+        this.playwithComputerScene = scene;
+    }
+
+   
+  
+
+    
+    public VBox createPlayWithCompScene (Runnable backHandler) {
         StockfishEngine stockFish = new StockfishEngine();
-        stage.setTitle("Chess Board");
-        stage.setHeight(790);
-        stage.setWidth(761);
-        stage.setResizable(true);
+       // stage.setTitle("Chess Board");
+       // stage.setHeight(790);
+       // stage.setWidth(761);
+        //stage.setResizable(true);
 
         assemble();
         // Board temp = board[1][2];
@@ -101,13 +121,26 @@ public class PlayWithComp extends Application {
                 }
             }
         });
+        Button backButton = new Button("Back");
+        backButton.setOnAction(new EventHandler<ActionEvent>() {
+            @Override
+            public void handle(ActionEvent event){
+                backHandler.run();
+            }
+        });
+        HBox header = new HBox(backButton);
 
-        Group group = new Group(gridPane);
-        Scene scene = new Scene(group);
+        VBox game = new VBox(gridPane);
+        // game.setLayoutX(700);
+        // game.setLayoutY(600);
+        VBox vb = new VBox(header,game);
+    
+        //Group group = new Group(gridPane);
+       // Scene scene = new Scene(group);
+        return vb;
+       // stage.setScene(scene);
 
-        stage.setScene(scene);
-
-        stage.show();
+        //stage.show();
 
         // Music:
         /*
